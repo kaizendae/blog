@@ -2,6 +2,7 @@ import Link from '@/components/Link';
 import PageTitle from '@/components/PageTitle';
 import SectionContainer from '@/components/SectionContainer';
 import { BlogSEO } from '@/components/SEO';
+import { isArabic, postLanguage } from '@/lib/utils/postLanguage';
 import siteMetadata from '@/data/siteMetadata';
 import formatDate from '@/lib/utils/formatDate';
 import Comments from '@/components/comments';
@@ -23,20 +24,28 @@ export default function PostLayout({
   children,
 }: Props) {
   const { slug, date, title } = frontMatter;
+  const lang = postLanguage(frontMatter);
+  const arabic = isArabic(lang);
 
   return (
     <SectionContainer>
       <BlogSEO url={`${siteMetadata.siteUrl}/blog/${slug}`} {...frontMatter} />
       <ScrollTopAndComment />
-      <article className='fade-in'>
+      <article
+        lang={lang}
+        dir={arabic ? 'rtl' : 'ltr'}
+        className='blog-article fade-in'
+      >
         <div>
           <header>
             <div className='space-y-1 border-b border-gray-100 pb-10 text-center dark:border-gray-800'>
               <dl>
                 <div>
-                  <dt className='sr-only'>Published on</dt>
+                  <dt className='sr-only'>
+                    {arabic ? 'تاريخ النشر' : 'Published on'}
+                  </dt>
                   <dd className='text-base font-medium leading-6 text-gray-500 dark:text-gray-400'>
-                    <time dateTime={date}>{formatDate(date)}</time>
+                    <time dateTime={date}>{formatDate(date, lang)}</time>
                   </dd>
                 </div>
               </dl>
@@ -63,7 +72,7 @@ export default function PostLayout({
                       href={`/blog/${prev.slug}`}
                       className='text-primary-500 hover:text-primary-600 dark:hover:text-primary-400'
                     >
-                      &larr; {prev.title}
+                      {arabic ? '→' : '←'} <bdi>{prev.title}</bdi>
                     </Link>
                   </div>
                 )}
@@ -73,7 +82,7 @@ export default function PostLayout({
                       href={`/blog/${next.slug}`}
                       className='text-primary-500 hover:text-primary-600 dark:hover:text-primary-400'
                     >
-                      {next.title} &rarr;
+                      <bdi>{next.title}</bdi> {arabic ? '←' : '→'}
                     </Link>
                   </div>
                 )}

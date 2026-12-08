@@ -3,6 +3,7 @@ import { Toc } from 'types/Toc';
 
 interface TOCInlineProps {
   toc: Toc;
+  label?: string;
   indentDepth?: number;
   fromHeading?: number;
   toHeading?: number;
@@ -17,6 +18,7 @@ interface TOCInlineProps {
  *
  * @param {TOCInlineProps} {
  *   toc,
+ *   label = 'Table of Contents',
  *   indentDepth = 3,
  *   fromHeading = 1,
  *   toHeading = 6,
@@ -27,6 +29,7 @@ interface TOCInlineProps {
  */
 const TOCInline = ({
   toc,
+  label = 'Table of Contents',
   indentDepth = 3,
   fromHeading = 1,
   toHeading = 6,
@@ -59,9 +62,7 @@ const TOCInline = ({
     </ul>
   );
 
-  const title: any = (
-    <span className='font-bold dark:text-white'>Table of Contents</span>
-  );
+  const title: any = <span className='font-bold dark:text-white'>{label}</span>;
 
   const renderTOC = toc.length >= 1;
 

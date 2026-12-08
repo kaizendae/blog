@@ -28,7 +28,13 @@ class MyDocument extends Document {
 
   render() {
     return (
-      <Html lang='en' className='scroll-smooth'>
+      <Html
+        lang={
+          this.props.__NEXT_DATA__.props.pageProps?.post?.frontMatter?.lang ||
+          'en'
+        }
+        className='scroll-smooth'
+      >
         <Head>
           <link
             rel='apple-touch-icon'
@@ -52,7 +58,7 @@ class MyDocument extends Document {
           <meta name='theme-color' content='#000000' />
           <link rel='alternate' type='application/rss+xml' href='/feed.xml' />
         </Head>
-        <body className='bg-white text-black antialiased dark:bg-gray-900 dark:text-white'>
+        <body className='antialiased'>
           <Main />
           <NextScript />
         </body>

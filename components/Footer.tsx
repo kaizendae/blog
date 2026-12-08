@@ -1,18 +1,16 @@
-import SocialIcons from '@/components/SocialIcons';
-import { memo } from 'react';
-import Link from 'next/link';
+import { contact } from 'config/contact';
 
-function Footer(): React.ReactElement {
-  const year: number = new Date().getFullYear();
-
+export default function Footer() {
   return (
-    <div className='mt-4 flex flex-col items-center py-8 font-light dark:text-white lg:py-8'>
-      <SocialIcons />
-      <span className='mt-4 text-center text-xs font-light lg:mt-8'>
-        &copy; Abdelati Elasri {year}
-      </span>
-    </div>
+    <footer lang='en' className='journal-footer'>
+      <small>© {new Date().getFullYear()} Abdelati El Asri</small>
+      <nav aria-label='Contact and social links'>
+        <a href={contact.links.email}>Email</a>
+        <a href={contact.links.github}>GitHub</a>
+        <a href={contact.links.linkedin}>LinkedIn</a>
+        <a href={contact.links.youtube}>YouTube</a>
+        <a href={contact.links.twitter}>Twitter</a>
+      </nav>
+    </footer>
   );
 }
-
-export default memo(Footer);

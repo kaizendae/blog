@@ -1,6 +1,7 @@
-import '@/css/global.css';
 import '@/css/prism.css';
 import '@/css/tailwind.css';
+import '@/css/global.css';
+import '@/css/arabic.css';
 import 'katex/dist/katex.css';
 
 import '@fontsource/fira-code';
@@ -11,6 +12,7 @@ import '@fontsource/open-sans/600.css';
 import '@fontsource/open-sans/700.css';
 import '@fontsource/open-sans/800.css';
 
+import { useEffect } from 'react';
 import { ThemeProvider, useTheme } from 'next-themes';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
@@ -26,6 +28,11 @@ const isDevelopment = process.env.NODE_ENV === 'development';
 const isSocket = process.env.SOCKET;
 
 export default function App({ Component, pageProps }: AppProps) {
+  const lang = pageProps.post?.frontMatter?.lang || 'en';
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   return (
     <ThemeProvider attribute='class' defaultTheme={siteMetadata.theme}>
       <Head>

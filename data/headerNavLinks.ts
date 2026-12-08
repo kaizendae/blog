@@ -1,10 +1,3 @@
-const headerNavLinks = [
-  { href: '/', title: 'Home' },
-  { href: '/blog', title: 'Blog' },
-  // { href: '/podcast', title: 'Podcast' },
-  // { href: '/courses', title: 'Courses' },
-  // { href: '/projects', title: 'Projects' },
-  // { href: '/about', title: 'About' },
-];
+const headerNavLinks = [{ href: '/blog', title: 'Writing' }];
 
 export default headerNavLinks;

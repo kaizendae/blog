@@ -1,41 +1,39 @@
-import headerNavLinks from '@/data/headerNavLinks';
 import { ReactNode } from 'react';
+import { useRouter } from 'next/router';
+import headerNavLinks from '@/data/headerNavLinks';
 import Footer from './Footer';
 import Link from './Link';
-import MobileNav from './MobileNav';
-import SectionContainer from './SectionContainer';
 import ThemeSwitch from './ThemeSwitch';
 
-interface Props {
-  children: ReactNode;
-}
-
-const LayoutWrapper = ({ children }: Props) => {
+export default function LayoutWrapper({ children }: { children: ReactNode }) {
+  const { pathname } = useRouter();
   return (
-    <SectionContainer>
-      <div className='flex h-screen flex-col justify-between'>
-        <header className='flex items-center justify-end py-8'>
-          <div className='flex items-center text-base leading-5'>
-            <div className='hidden sm:block'>
-              {headerNavLinks.map(link => (
-                <Link
-                  key={link.title}
-                  href={link.href}
-                  className='p-1 font-medium text-gray-900 dark:text-gray-100 sm:p-4'
-                >
-                  {link.title}
-                </Link>
-              ))}
-            </div>
-            <ThemeSwitch />
-            <MobileNav />
-          </div>
-        </header>
-        <main className='mb-auto'>{children}</main>
-        <Footer />
-      </div>
-    </SectionContainer>
+    <div className='journal-shell'>
+      <a lang='en' className='skip-link' href='#main'>
+        Skip to content
+      </a>
+      <header lang='en' className='masthead'>
+        <Link href='/' className='wordmark' aria-label='Kaizendae, home'>
+          Kaizendae
+        </Link>
+        <nav aria-label='Main navigation'>
+          {headerNavLinks.map(link => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={pathname.startsWith(link.href) ? 'page' : undefined}
+            >
+              {link.title}
+            </Link>
+          ))}
+          <a href='/static/resume.pdf' aria-label='View résumé (PDF)'>
+            Résumé
+          </a>
+          <ThemeSwitch />
+        </nav>
+      </header>
+      <main id='main'>{children}</main>
+      <Footer />
+    </div>
   );
-};
-
-export default LayoutWrapper;
+}

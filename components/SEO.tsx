@@ -125,6 +125,7 @@ export const BlogSEO = ({
   lastmod,
   url,
   images = [],
+  lang,
   canonicalUrl,
 }: BlogSeoProps) => {
   const publishedAt = new Date(date).toISOString();
@@ -166,6 +167,7 @@ export const BlogSEO = ({
       '@id': url,
     },
     headline: title,
+    inLanguage: lang,
     image: featuredImages,
     datePublished: publishedAt,
     dateModified: modifiedAt,

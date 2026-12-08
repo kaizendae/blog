@@ -7,6 +7,7 @@ import { BlogSEO } from '@/components/SEO';
 import Share from '@/components/Share';
 import Tag from '@/components/Tag';
 import TOCInline from '@/components/TOCInline';
+import { isArabic, postLanguage } from '@/lib/utils/postLanguage';
 import siteMetadata from '@/data/siteMetadata';
 import Image from 'next/image';
 import { ReactNode } from 'react';
@@ -22,6 +23,7 @@ const discussUrl = slug =>
   )}`;
 
 const postDateTemplate: Intl.DateTimeFormatOptions = {
+  timeZone: 'UTC',
   weekday: 'long',
   year: 'numeric',
   month: 'long',
@@ -49,6 +51,8 @@ export default function PostLayout({
     frontMatter;
 
   const banner = images?.[0];
+  const lang = postLanguage(frontMatter);
+  const arabic = isArabic(lang);
 
   const url = `${siteMetadata.siteUrl}/blog/${slug}`;
 
@@ -56,17 +60,23 @@ export default function PostLayout({
     <SectionContainer>
       <BlogSEO url={url} authorDetails={authorDetails} {...frontMatter} />
       <ScrollTopAndComment />
-      <article className='fade-in'>
+      <article
+        lang={lang}
+        dir={arabic ? 'rtl' : 'ltr'}
+        className='blog-article fade-in'
+      >
         <div className='xl:divide-y xl:divide-gray-100 xl:dark:divide-gray-800'>
           <header className='pt-6 xl:pb-6'>
             <div className='space-y-1 text-center'>
               <dl className='space-y-10'>
                 <div>
-                  <dt className='sr-only'>Published on</dt>
+                  <dt className='sr-only'>
+                    {arabic ? 'تاريخ النشر' : 'Published on'}
+                  </dt>
                   <dd className='text-base font-medium leading-6 text-gray-500 dark:text-gray-400'>
                     <time dateTime={date}>
                       {new Date(date).toLocaleDateString(
-                        siteMetadata.locale,
+                        lang,
                         postDateTemplate,
                       )}
                     </time>
@@ -77,7 +87,11 @@ export default function PostLayout({
                 <PageTitle>{title}</PageTitle>
               </div>
               <p className='text-base leading-6 text-gray-500 dark:text-gray-400'>
-                {readingTime?.text}
+                {arabic && readingTime
+                  ? `مدة القراءة بالدقائق: ${Math.ceil(
+                      readingTime.minutes,
+                    ).toLocaleString(lang)}`
+                  : readingTime?.text}
               </p>
               <Share title={title} url={url} />
             </div>
@@ -107,7 +121,7 @@ export default function PostLayout({
                       <dl className='whitespace-nowrap text-sm font-medium leading-5'>
                         <dt className='sr-only'>Name</dt>
                         <dd className='text-gray-900 dark:text-gray-100'>
-                          {author.name}
+                          <bdi>{author.name}</bdi>
                         </dd>
                         <dt className='sr-only'>Twitter</dt>
                         <dd>
@@ -138,15 +152,21 @@ export default function PostLayout({
                 />
               )}
               <div className='prose max-w-none !border-t-0 pt-6 pb-8 dark:prose-dark'>
-                <TOCInline toc={toc} asDisclosure />
+                <TOCInline
+                  toc={toc}
+                  asDisclosure
+                  label={arabic ? 'فهرس المقال' : undefined}
+                />
                 {children}
               </div>
               <div className='pt-6 pb-6 text-sm text-gray-700 dark:text-gray-300'>
                 <Link href={discussUrl(slug)} rel='nofollow'>
-                  {'Discuss on Twitter'}
+                  {arabic ? 'ناقش المقال على تويتر' : 'Discuss on Twitter'}
                 </Link>
                 {` • `}
-                <Link href={editUrl(fileName)}>{'View on GitHub'}</Link>
+                <Link href={editUrl(fileName)}>
+                  {arabic ? 'عرض المصدر على GitHub' : 'View on GitHub'}
+                </Link>
               </div>
               <Comments frontMatter={frontMatter} />
             </div>
@@ -156,7 +176,7 @@ export default function PostLayout({
                   {tags && (
                     <div className='py-4 xl:py-8'>
                       <h2 className='text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400'>
-                        Tags
+                        {arabic ? 'الوسوم' : 'Tags'}
                       </h2>
                       <div className='flex flex-wrap'>
                         {tags.map(tag => (
@@ -170,11 +190,11 @@ export default function PostLayout({
                       {prev && (
                         <div>
                           <h2 className='text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400'>
-                            Previous Article
+                            {arabic ? 'المقال السابق' : 'Previous Article'}
                           </h2>
                           <div className='text-primary-500 hover:text-primary-600 dark:hover:text-primary-400'>
                             <Link href={`/blog/${prev.slug}`}>
-                              {prev.title}
+                              <bdi>{prev.title}</bdi>
                             </Link>
                           </div>
                         </div>
@@ -182,11 +202,11 @@ export default function PostLayout({
                       {next && (
                         <div>
                           <h2 className='text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400'>
-                            Next Article
+                            {arabic ? 'المقال التالي' : 'Next Article'}
                           </h2>
                           <div className='text-primary-500 hover:text-primary-600 dark:hover:text-primary-400'>
                             <Link href={`/blog/${next.slug}`}>
-                              {next.title}
+                              <bdi>{next.title}</bdi>
                             </Link>
                           </div>
                         </div>
@@ -199,7 +219,7 @@ export default function PostLayout({
                     href='/blog'
                     className='text-primary-500 hover:text-primary-600 dark:hover:text-primary-400'
                   >
-                    &larr; Back to the blog
+                    {arabic ? '→ العودة إلى المدونة' : '← Back to the blog'}
                   </Link>
                 </div>
               </div>

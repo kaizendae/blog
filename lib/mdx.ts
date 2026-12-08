@@ -2,6 +2,7 @@ import fs from 'fs';
 import matter from 'gray-matter';
 import { bundleMDX } from 'mdx-bundler';
 import path from 'path';
+import { postLanguage } from './utils/postLanguage';
 import readingTime from 'reading-time';
 import { AuthorFrontMatter } from 'types/AuthorFrontMatter';
 import { PostFrontMatter } from 'types/PostFrontMatter';
@@ -74,7 +75,9 @@ export async function getFileBySlug<T>(
 
   const toc: Toc = [];
 
-  const { code, frontmatter } = await bundleMDX({
+  const { code, frontmatter } = await bundleMDX<
+    T & { date?: string; title?: string; lang?: string }
+  >({
     source,
     // mdx imports can be automatically source from the components directory
     cwd: path.join(root, 'components'),
@@ -120,6 +123,7 @@ export async function getFileBySlug<T>(
       slug: slug || null,
       fileName: fs.existsSync(mdxPath) ? `${slug}.mdx` : `${slug}.md`,
       ...frontmatter,
+      ...(type === 'blog' && { lang: postLanguage(frontmatter) }),
       date: frontmatter.date ? new Date(frontmatter.date).toISOString() : null,
     },
   };
@@ -145,6 +149,7 @@ export async function getAllFilesFrontMatter(folder: 'blog' | 'courses') {
     if ('draft' in frontmatter && frontmatter.draft !== true) {
       allFrontMatter.push({
         ...frontmatter,
+        ...(folder === 'blog' && { lang: postLanguage(frontmatter) }),
         slug: formatSlug(fileName),
         date: frontmatter.date
           ? new Date(frontmatter.date).toISOString()

@@ -1,0 +1,69 @@
+/* Let Arabic type shape and join naturally even inside display headings. */
+:lang(ar) {
+  letter-spacing: normal;
+}
+
+.blog-article:lang(ar),
+.archive-rows article:lang(ar) {
+  font-family: 'Geeza Pro', 'Noto Naskh Arabic', Tahoma, sans-serif;
+  text-align: start;
+}
+
+.blog-article:lang(ar) :is(h1, h2, h3, h4, time),
+.archive-rows article:lang(ar) :is(h2, time) {
+  font-family: inherit;
+  letter-spacing: normal;
+  line-height: 1.55;
+}
+
+.blog-article:lang(ar) .prose {
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+
+.blog-article[dir='rtl'] .prose :is(ul, ol) {
+  padding-left: 0;
+  padding-inline-start: 1.65em;
+}
+
+.blog-article[dir='rtl'] .prose li {
+  padding-left: 0;
+  padding-inline-start: 0.35em;
+}
+
+.blog-article[dir='rtl'] .prose blockquote {
+  border-left-width: 0;
+  border-inline-start-width: 0.25rem;
+  padding-left: 0;
+  padding-inline-start: 1em;
+}
+
+.blog-article[dir='rtl'] .prose :is(td, th) {
+  text-align: start;
+}
+
+.blog-article[dir='rtl'] :is(pre, code, kbd, .katex, .remark-code-title) {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
+.blog-article[dir='rtl'] pre {
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+.blog-article [class*='col-span'] {
+  min-width: 0;
+}
+
+.writing-index [lang|='ar'] {
+  font-family: 'Geeza Pro', 'Noto Naskh Arabic', Tahoma, sans-serif;
+  letter-spacing: normal;
+}
+.lead-entry:lang(ar) :is(h3, p),
+.entry-list a span:lang(ar) {
+  font-family: 'Geeza Pro', 'Noto Naskh Arabic', Tahoma, sans-serif;
+  letter-spacing: normal;
+  line-height: 1.6;
+}
