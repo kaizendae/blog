@@ -1,3 +1,4 @@
+import '@/css/fonts.css';
 import '@/css/prism.css';
 import '@/css/tailwind.css';
 import '@/css/global.css';
@@ -5,12 +6,6 @@ import '@/css/arabic.css';
 import 'katex/dist/katex.css';
 
 import '@fontsource/fira-code';
-import '@fontsource/open-sans/300.css';
-import '@fontsource/open-sans/400.css';
-import '@fontsource/open-sans/500.css';
-import '@fontsource/open-sans/600.css';
-import '@fontsource/open-sans/700.css';
-import '@fontsource/open-sans/800.css';
 
 import { useEffect } from 'react';
 import { ThemeProvider, useTheme } from 'next-themes';

@@ -55,7 +55,6 @@ export default function AuthorLayout({
           <div className='about-links'>
             <a href={resume}>My résumé (PDF)</a>
           </div>
-          <div className='community-note'>{children}</div>
         </section>
         <section className='writing-index' aria-labelledby='writing-title'>
           <h2 id='writing-title'>Selected writing</h2>
@@ -91,6 +90,7 @@ export default function AuthorLayout({
             Browse all articles
           </Link>
         </section>
+        <div className='community-note'>{children}</div>
       </div>
     </>
   );
