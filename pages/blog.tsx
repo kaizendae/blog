@@ -30,14 +30,14 @@ export default function Blog({
   return (
     <>
       <PageSEO
-        title={`Blog - ${siteMetadata.author}`}
+        title={`Writing - ${siteMetadata.author}`}
         description={siteMetadata.description}
       />
       <ListLayout
         posts={posts}
         initialDisplayPosts={initialDisplayPosts}
         pagination={pagination}
-        title='Blog'
+        title='Writing'
       />
       {siteMetadata.newsletter?.provider && (
         <div className='flex items-center justify-center pt-4'>

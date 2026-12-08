@@ -1,6 +1,7 @@
 export type PostFrontMatter = {
   title: string;
   lang?: string;
+  alternateEdition?: { lang: string; slug: string; label: string };
   date: string;
   tags: string[];
   lastmod?: string;

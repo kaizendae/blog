@@ -47,8 +47,16 @@ export default function PostLayout({
   toc,
   children,
 }: Props) {
-  const { slug, fileName, date, title, tags, readingTime, images } =
-    frontMatter;
+  const {
+    slug,
+    fileName,
+    date,
+    title,
+    tags,
+    readingTime,
+    images,
+    alternateEdition,
+  } = frontMatter;
 
   const banner = images?.[0];
   const lang = postLanguage(frontMatter);
@@ -93,6 +101,20 @@ export default function PostLayout({
                     ).toLocaleString(lang)}`
                   : readingTime?.text}
               </p>
+              {alternateEdition && (
+                <p>
+                  <Link
+                    className='edition-link'
+                    href={'/blog/' + alternateEdition.slug}
+                    hrefLang={alternateEdition.lang}
+                    lang={alternateEdition.lang}
+                    dir='auto'
+                    rel='alternate'
+                  >
+                    {alternateEdition.label}
+                  </Link>
+                </p>
+              )}
               <Share title={title} url={url} />
             </div>
           </header>
@@ -178,7 +200,7 @@ export default function PostLayout({
                       <h2 className='text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400'>
                         {arabic ? 'الوسوم' : 'Tags'}
                       </h2>
-                      <div className='flex flex-wrap'>
+                      <div className='article-topics'>
                         {tags.map(tag => (
                           <Tag key={tag} text={tag} />
                         ))}
