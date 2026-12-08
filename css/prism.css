@@ -47,158 +47,37 @@ pre[class*='language-'] {
   padding: 1.25em 1em;
 }
 
-.language-css > code,
-.language-sass > code,
-.language-scss > code {
-  color: #fd9170;
+.token.comment,
+.token.doctype,
+.token.prolog {
+  color: #bdbdbd;
+  font-style: italic;
 }
 
-[class*='language-'] .namespace {
-  opacity: 0.7;
-}
-
-.token.atrule {
-  color: #c792ea;
-}
-
-.token.attr-name {
-  color: #ffcb6b;
-}
-
-.token.attr-value {
-  color: #a5e844;
-}
-
-.token.attribute {
-  color: #a5e844;
-}
-
+.token.keyword,
+.token.atrule,
+.token.important,
+.token.builtin,
 .token.boolean {
-  color: #c792ea;
+  color: #fff;
+  font-weight: 700;
 }
 
-.token.builtin {
-  color: #ffcb6b;
+.token.string,
+.token.attr-value,
+.token.char,
+.token.regex {
+  color: #d2d2d2;
 }
 
-.token.cdata {
-  color: #80cbc4;
-}
-
-.token.char {
-  color: #80cbc4;
-}
-
-.token.class {
-  color: #ffcb6b;
-}
-
-.token.class-name {
-  color: #f2ff00;
-}
-
-.token.comment {
-  color: #616161;
-}
-
-.token.constant {
-  color: #c792ea;
-}
-
-.token.deleted {
-  color: #ff6666;
-}
-
-.token.doctype {
-  color: #616161;
-}
-
-.token.entity {
-  color: #ff6666;
-}
-
-.token.function {
-  color: #c792ea;
-}
-
-.token.hexcode {
-  color: #f2ff00;
-}
-
-.token.id {
-  color: #c792ea;
-  font-weight: bold;
-}
-
-.token.important {
-  color: #c792ea;
-  font-weight: bold;
+.token.punctuation,
+.token.operator {
+  color: #bcbcbc;
 }
 
 .token.inserted {
-  color: #80cbc4;
+  text-decoration: underline;
 }
-
-.token.keyword {
-  color: #c792ea;
-}
-
-.token.number {
-  color: #fd9170;
-}
-
-.token.operator {
-  color: #89ddff;
-}
-
-.token.prolog {
-  color: #616161;
-}
-
-.token.property {
-  color: #80cbc4;
-}
-
-.token.pseudo-class {
-  color: #a5e844;
-}
-
-.token.pseudo-element {
-  color: #a5e844;
-}
-
-.token.punctuation {
-  color: #89ddff;
-}
-
-.token.regex {
-  color: #f2ff00;
-}
-
-.token.selector {
-  color: #ff6666;
-}
-
-.token.string {
-  color: #a5e844;
-}
-
-.token.symbol {
-  color: #c792ea;
-}
-
-.token.tag {
-  color: #ff6666;
-}
-
-.token.unit {
-  color: #fd9170;
-}
-
-.token.url {
-  color: #ff6666;
-}
-
-.token.variable {
-  color: #ff6666;
+.token.deleted {
+  text-decoration: line-through;
 }

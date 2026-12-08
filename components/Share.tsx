@@ -1,4 +1,3 @@
-import { Colors } from 'config/colors';
 import {
   FaFacebook as FacebookIcon,
   FaLinkedinIn as LinkedinIcon,
@@ -24,20 +23,20 @@ export default function Share(props: ShareProps): React.ReactElement {
   return (
     <div className='flex items-center justify-center pt-2'>
       <div className='flex w-44 items-center justify-between'>
-        <TwitterShareButton title={title} url={url}>
-          <TwitterIcon size={22} color={Colors.twitter} />
+        <TwitterShareButton aria-label='Twitter' title={title} url={url}>
+          <TwitterIcon size={22} />
         </TwitterShareButton>
-        <RedditShareButton title={title} url={url}>
-          <RedditIcon size={22} color={Colors.reddit} />
+        <RedditShareButton aria-label='Reddit' title={title} url={url}>
+          <RedditIcon size={22} />
         </RedditShareButton>
-        <FacebookShareButton title={title} url={url}>
-          <FacebookIcon size={22} color={Colors.facebook} />
+        <FacebookShareButton aria-label='Facebook' title={title} url={url}>
+          <FacebookIcon size={22} />
         </FacebookShareButton>
-        <LinkedinShareButton title={title} url={url}>
-          <LinkedinIcon size={22} color={Colors.linkedin} />
+        <LinkedinShareButton aria-label='LinkedIn' title={title} url={url}>
+          <LinkedinIcon size={22} />
         </LinkedinShareButton>
-        <EmailShareButton title={title} url={url}>
-          <EmailIcon size={22} color={Colors.email} />
+        <EmailShareButton aria-label='Email' title={title} url={url}>
+          <EmailIcon size={22} />
         </EmailShareButton>
       </div>
     </div>

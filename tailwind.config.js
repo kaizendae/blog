@@ -32,7 +32,7 @@ module.exports = {
         sans: ['Open Sans', ...defaultTheme.fontFamily.sans],
       },
       colors: {
-        primary: colors.green,
+        primary: colors.neutral,
         gray: colors.neutral,
         'placeholder-light': '#F0F0F0',
         'placeholder-dark': '#252525',
@@ -42,11 +42,11 @@ module.exports = {
           css: {
             color: theme('colors.gray.700'),
             a: {
-              color: theme('colors.green.700'),
+              color: 'var(--accent)',
               '&:hover': {
-                color: `${theme('colors.green.800')} !important`,
+                color: 'var(--ink)',
               },
-              code: { color: theme('colors.primary.400') },
+              code: { color: 'inherit' },
             },
             h1: {
               fontWeight: '700',
@@ -69,7 +69,7 @@ module.exports = {
               backgroundColor: theme('colors.gray.800'),
             },
             code: {
-              color: theme('colors.pink.500'),
+              color: 'var(--ink)',
               backgroundColor: theme('colors.gray.100'),
               paddingLeft: '4px',
               paddingRight: '4px',
@@ -99,7 +99,7 @@ module.exports = {
             'ul li::marker': {
               backgroundColor: theme('colors.gray.500'),
             },
-            strong: { color: theme('colors.gray.600') },
+            strong: { color: 'var(--ink)' },
             blockquote: {
               color: theme('colors.gray.900'),
               borderLeftColor: theme('colors.gray.200'),
@@ -110,11 +110,11 @@ module.exports = {
           css: {
             color: theme('colors.gray.300'),
             a: {
-              color: theme('colors.green.300'),
+              color: 'var(--accent)',
               '&:hover': {
-                color: `${theme('colors.green.700')} !important`,
+                color: 'var(--ink)',
               },
-              code: { color: theme('colors.green.400') },
+              code: { color: 'inherit' },
             },
             h1: {
               fontWeight: '700',

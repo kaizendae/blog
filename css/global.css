@@ -34,19 +34,21 @@
 }
 
 :root {
+  color-scheme: light;
   --paper: #fff;
-  --ink: #202124;
-  --muted: #52565b;
-  --accent: #295782;
-  --rule: #dedfe1;
+  --ink: #181818;
+  --muted: #565656;
+  --accent: #242424;
+  --rule: #dedede;
   --sans: 'Open Sans', sans-serif;
 }
 :root.dark {
-  --paper: #191a1c;
-  --ink: #f3f4f5;
-  --muted: #bfc2c6;
-  --accent: #a1c6e8;
-  --rule: #404247;
+  color-scheme: dark;
+  --paper: #171717;
+  --ink: #f4f4f4;
+  --muted: #bcbcbc;
+  --accent: #ededed;
+  --rule: #444;
 }
 html body {
   background: var(--paper);
@@ -523,4 +525,17 @@ html body {
 }
 .reading-actions {
   margin-block-start: 0.3rem;
+}
+
+.journal-shell input::placeholder {
+  color: var(--muted);
+}
+.journal-shell input:focus {
+  --tw-ring-color: var(--ink);
+  border-color: var(--ink);
+}
+.reading-copy a:hover,
+.reading-foot a:hover,
+.reading-route a:hover {
+  text-decoration-thickness: 2px;
 }
