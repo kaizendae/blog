@@ -4,6 +4,8 @@ import siteMetadata from '@/data/siteMetadata';
 import { AuthorFrontMatter } from 'types/AuthorFrontMatter';
 import { PostFrontMatter } from 'types/PostFrontMatter';
 
+const absoluteUrl = (path: string) => new URL(path, siteMetadata.siteUrl).href;
+
 interface CommonSEOProps {
   title: string;
   description: string;
@@ -26,16 +28,14 @@ const CommonSEO = ({
   twImage,
   canonicalUrl,
 }: CommonSEOProps) => {
-  const router = useRouter();
+  const { asPath } = useRouter();
+  const pageUrl = absoluteUrl(asPath.split(/[?#]/, 1)[0]);
   return (
     <Head>
       <title>{title}</title>
       <meta name='robots' content='follow, index' />
       <meta name='description' content={description} />
-      <meta
-        property='og:url'
-        content={`${siteMetadata.siteUrl}${router.asPath}`}
-      />
+      <meta property='og:url' content={pageUrl} />
       <meta property='og:type' content={ogType} />
       <meta property='og:site_name' content={siteMetadata.title} />
       <meta property='og:description' content={description} />
@@ -48,17 +48,16 @@ const CommonSEO = ({
         <meta property='og:image' content={ogImage} key={ogImage} />
       )}
       <meta name='twitter:card' content='summary_large_image' />
-      <meta name='twitter:site' content={siteMetadata.twitter} />
+      <meta
+        name='twitter:site'
+        content={'@' + new URL(siteMetadata.twitter).pathname.split('/')[1]}
+      />
       <meta name='twitter:title' content={title} />
       <meta name='twitter:description' content={description} />
       <meta name='twitter:image' content={twImage} />
       <link
         rel='canonical'
-        href={
-          canonicalUrl
-            ? canonicalUrl
-            : `${siteMetadata.siteUrl}${router.asPath}`
-        }
+        href={canonicalUrl ? absoluteUrl(canonicalUrl) : pageUrl}
       />
     </Head>
   );
@@ -71,25 +70,21 @@ interface PageSEOProps {
 }
 
 export const PageSEO = ({ title, description, imageUrl }: PageSEOProps) => {
-  const ogImageUrl =
-    siteMetadata.siteUrl + (imageUrl ?? siteMetadata.socialBanner);
-  const twImageUrl =
-    siteMetadata.siteUrl + (imageUrl ?? siteMetadata.socialBanner);
+  const image = absoluteUrl(imageUrl?.trim() || siteMetadata.socialBanner);
 
   return (
     <CommonSEO
       title={title}
       description={description}
       ogType='website'
-      ogImage={ogImageUrl}
-      twImage={twImageUrl}
+      ogImage={image}
+      twImage={image}
     />
   );
 };
 
 export const TagSEO = ({ title, description }: PageSEOProps) => {
-  const ogImageUrl = siteMetadata.siteUrl + siteMetadata.socialBanner;
-  const twImageUrl = siteMetadata.siteUrl + siteMetadata.socialBanner;
+  const image = absoluteUrl(siteMetadata.socialBanner);
   const router = useRouter();
   return (
     <>
@@ -97,15 +92,15 @@ export const TagSEO = ({ title, description }: PageSEOProps) => {
         title={title}
         description={description}
         ogType='website'
-        ogImage={ogImageUrl}
-        twImage={twImageUrl}
+        ogImage={image}
+        twImage={image}
       />
       <Head>
         <link
           rel='alternate'
           type='application/rss+xml'
           title={`${description} - RSS feed`}
-          href={`${siteMetadata.siteUrl}${router.asPath}/feed.xml`}
+          href={absoluteUrl(router.asPath.split(/[?#]/, 1)[0] + '/feed.xml')}
         />
       </Head>
     </>
@@ -125,24 +120,21 @@ export const BlogSEO = ({
   lastmod,
   url,
   images = [],
-  lang,
+  lang = 'en',
+  alternateEdition,
   canonicalUrl,
 }: BlogSeoProps) => {
   const publishedAt = new Date(date).toISOString();
   const modifiedAt = new Date(lastmod || date).toISOString();
-  const imagesArr =
-    images.length === 0
-      ? [siteMetadata.socialBanner]
-      : typeof images === 'string'
-      ? [images]
-      : images;
-
-  const featuredImages = imagesArr.map(img => {
-    return {
-      '@type': 'ImageObject',
-      url: `${siteMetadata.siteUrl}${img}`,
-    };
-  });
+  const paths = (typeof images === 'string' ? [images] : images)
+    .map(path => path.trim())
+    .filter(Boolean);
+  const featuredImages = (
+    paths.length ? paths : [siteMetadata.socialBanner]
+  ).map(path => ({
+    '@type': 'ImageObject',
+    url: absoluteUrl(path),
+  }));
 
   let authorList;
   if (authorDetails) {
@@ -177,7 +169,7 @@ export const BlogSEO = ({
       name: siteMetadata.author,
       logo: {
         '@type': 'ImageObject',
-        url: `${siteMetadata.siteUrl}${siteMetadata.siteLogo}`,
+        url: absoluteUrl(siteMetadata.siteLogo),
       },
     },
     description: summary,
@@ -196,6 +188,16 @@ export const BlogSEO = ({
         canonicalUrl={canonicalUrl}
       />
       <Head>
+        {alternateEdition && (
+          <link rel='alternate' hrefLang={lang} href={url} />
+        )}
+        {alternateEdition && (
+          <link
+            rel='alternate'
+            hrefLang={alternateEdition.lang}
+            href={absoluteUrl('/blog/' + alternateEdition.slug)}
+          />
+        )}
         {date && (
           <meta property='article:published_time' content={publishedAt} />
         )}
@@ -205,7 +207,7 @@ export const BlogSEO = ({
         <script
           type='application/ld+json'
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData, null, 2),
+            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
           }}
         />
       </Head>

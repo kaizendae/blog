@@ -57,9 +57,16 @@ export default function ListLayout({
             <Link href='/tags'>Browse tags</Link>
           </div>
         </header>
-        {!filteredBlogPosts.length && (
-          <p role='status'>No articles match your search.</p>
-        )}
+        <p
+          role='status'
+          className={displayPosts.length ? 'sr-only' : undefined}
+        >
+          {displayPosts.length
+            ? `${displayPosts.length} ${
+                displayPosts.length === 1 ? 'article' : 'articles'
+              } shown.`
+            : 'No articles match your search.'}
+        </p>
         <ul className='archive-rows'>
           {displayPosts.map(frontMatter => {
             const { slug, date, title, summary, tags } = frontMatter;

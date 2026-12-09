@@ -13,13 +13,13 @@ This article explores the benefits of GitOps and its different approaches, and e
 
 ---
 
-### The Git in Git-Ops: Infrastructure As Code
+## The Git in Git-Ops: Infrastructure As Code
 
 ![GitOps](https://sunnysingh.io/static/1148fbc10e17a19897b82cf82c816d62/2bef9/meta.png)
 
 If you guessed from the name that we're versioning something in Git, you're correct. Specifically, we're versioning the declarative code that defines our infrastructure. and GitOps is mainly just tracking and collaborating on the code that defines your infrastructure.
 
-#### The Why?
+### The Why?
 
 When a team uses cloud or kubernetes and have many changing parts in their cloud account or in their clusters, tracking all the changes made to cloud resources or which image should be running on your deployment is hard to achieve if not tracked via git operations (a history of commits and PRs).
 
@@ -29,7 +29,7 @@ Overall declaring infra and tracking it in Git, helps your team be less clumsy, 
 
 In my pov this will only work for your team is disciplined enough to version all the changes and allow not changes to sweep imperatively.
 
-#### The How?
+### The How?
 
 Tools like Pulumi and Terraform have emerged to help engineers write declarative Infrastructure as Code that can be easily version controlled in Git. All you have to do is:
 
@@ -40,7 +40,7 @@ Tools like Pulumi and Terraform have emerged to help engineers write declarative
 
 The next step is automating the changes that are approved into your master branch, and how to keep your environments in sync with what's in your repository.
 
-### The Ops in Git-Ops
+## The Ops in Git-Ops
 
 ![GitOps](https://raw.githubusercontent.com/RogueDudes/roguedudes.github.io/master/assets/images/automate.jpg)
 
@@ -48,7 +48,7 @@ Now that we have our Infrastructure defined and version controlled, we want to a
 
 There are two different styles of achieving this, there is the push-based and pull-based.
 
-#### Push-based deployment
+### Push-based deployment
 
 In push-based deployment, developers push changes to the infrastructure code to a Git repository. A CD tool like Jenkins, ArgoCD, Bitbucket Pipelines or Github Actions then picks up these changes and deploys them to the target environment. Ex:
 
@@ -63,7 +63,7 @@ This approaches has two drawbacks:
 - To enable the CD steps to apply changes, you must share the credentials of your cloud environment or cluster access in the environment variables of your repository. which makes push-based less secure.
 - Since it's a one-way push, configuration drift can still occur if changes are made to the cluster manually or from other sources, which can negatively impact the consistency of your environment.
 
-#### Pull-based deployment
+### Pull-based deployment
 
 This approach is often used in Kubernetes environments, where tools like FluxCD are used to automate the deployment of changes to Kubernetes clusters.
 
@@ -73,7 +73,7 @@ This approach is more secure as you don't have to share your cluster's access wi
 
 This approach has a flaw that only becomes problematic at large scales and with big Kubernetes clusters. With many agents polling your container registries and Git (especially self-hosted), it can overload your network resources (i.e., bandwidth) and potentially hurt your overall performance.
 
-#### Tips to Learn GitOps Fast
+### Tips to Learn GitOps Fast
 
 As a beginner, I would recommend you to start with the push-based approach, as it's easier to setup and understand. Once you get the hang of it, you can move to the pull-based approach.
 
@@ -83,6 +83,6 @@ As a beginner, I would recommend you to start with the push-based approach, as i
 - Add infrastructure code to your repository, Then add a (Push-based) CD step to your pipeline that applies the changes to your cloud environment.
 - Once you get the hang of it, you can move to the pull-based approach (containerize your app and experiment with FluxCD or ArgoCD).
 
-### In short
+## In short
 
 GitOps is a powerful way to manage infrastructure. Where you define infrastructure as code, version control it in Git, and automate deployment of changes with CD tools. There are two deployment methods: push-based and pull-based. I prefer the pull-based method because it's more secure and less prone to problems. To choose the best approach, consider your team's needs and weigh the pros and cons of each method. Either way, you'll have better collaboration and compliance, and improved automation for more stability and resilience.

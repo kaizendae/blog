@@ -58,7 +58,7 @@ export default function Tag({
         title={`${tag} - ${siteMetadata.title}`}
         description={`${tag} tags - ${siteMetadata.author}`}
       />
-      <ListLayout posts={posts} title={tagLabel(tag)} />
+      <ListLayout key={tag} posts={posts} title={tagLabel(tag)} />
     </>
   );
 }

@@ -1,55 +1,46 @@
-import { Parent, Node, Literal } from 'unist';
-import { visit } from 'unist-util-visit';
-import sizeOf from 'image-size';
 import fs from 'fs';
-
-type ImageNode = Parent & {
-  url: string;
-  alt: string;
-  name: string;
-  attributes: (Literal & { name: string })[];
-};
+import path from 'path';
+import sizeOf from 'image-size';
+import type { Image, Root } from 'mdast';
+import type { MdxJsxTextElement } from 'mdast-util-mdx-jsx';
+import { visit } from 'unist-util-visit';
 
 export default function remarkImgToJsx() {
-  return (tree: Node) => {
-    visit(
-      tree,
-      // only visit p tags that contain an img element
-      (node: Parent): node is Parent =>
-        node.type === 'paragraph' &&
-        node.children.some(n => n.type === 'image'),
-      (node: Parent) => {
-        const imageNode = node.children.find(
-          n => n.type === 'image',
-        ) as ImageNode;
+  const publicDir = path.join(process.cwd(), 'public');
 
-        // only local files
-        if (fs.existsSync(`${process.cwd()}/public${imageNode.url}`)) {
-          const dimensions = sizeOf(`${process.cwd()}/public${imageNode.url}`);
+  return (tree: Root) => {
+    visit(tree, 'image', (image: Image, index, parent) => {
+      if (!image.url.startsWith('/') || image.url.startsWith('//')) return;
+      const file = path.resolve(publicDir, '.' + image.url);
+      if (!file.startsWith(publicDir + path.sep) || !fs.existsSync(file))
+        return;
 
-          // Convert original node to next/image
-          (imageNode.type = 'mdxJsxFlowElement'),
-            (imageNode.name = 'Image'),
-            (imageNode.attributes = [
-              { type: 'mdxJsxAttribute', name: 'alt', value: imageNode.alt },
-              { type: 'mdxJsxAttribute', name: 'src', value: imageNode.url },
-              {
-                type: 'mdxJsxAttribute',
-                name: 'width',
-                value: dimensions.width,
-              },
-              {
-                type: 'mdxJsxAttribute',
-                name: 'height',
-                value: dimensions.height,
-              },
-            ]);
+      const { width, height } = sizeOf(file);
+      if (!width || !height) return;
 
-          // Change node type from p to div to avoid nesting error
-          node.type = 'div';
-          node.children = [imageNode];
-        }
-      },
-    );
+      const props = {
+        src: image.url,
+        alt: image.alt || '',
+        width: String(width),
+        height: String(height),
+        ...(image.title ? { title: image.title } : {}),
+        // Wide blog illustrations fit the 44rem reading column.
+        ...(image.url.startsWith('/static/blogs/') && width >= 704
+          ? { sizes: '(max-width: 44rem) 100vw, 44rem' }
+          : {}),
+      };
+
+      const element: MdxJsxTextElement = {
+        type: 'mdxJsxTextElement',
+        name: 'Image',
+        attributes: Object.entries(props).map(([name, value]) => ({
+          type: 'mdxJsxAttribute',
+          name,
+          value,
+        })),
+        children: [],
+      };
+      parent.children[index] = element;
+    });
   };
 }

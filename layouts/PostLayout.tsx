@@ -56,7 +56,7 @@ export default function PostLayout({
   return (
     <>
       <BlogSEO url={url} authorDetails={authorDetails} {...frontMatter} />
-      <ScrollTopAndComment />
+      <ScrollTopAndComment arabic={arabic} />
       <article
         lang={lang}
         dir={arabic ? 'rtl' : 'ltr'}

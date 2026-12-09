@@ -24,19 +24,19 @@ export default function Share(props: ShareProps): React.ReactElement {
     <div className='flex items-center justify-center pt-2'>
       <div className='flex w-44 items-center justify-between'>
         <TwitterShareButton aria-label='Twitter' title={title} url={url}>
-          <TwitterIcon size={22} />
+          <TwitterIcon aria-hidden='true' size={22} />
         </TwitterShareButton>
         <RedditShareButton aria-label='Reddit' title={title} url={url}>
-          <RedditIcon size={22} />
+          <RedditIcon aria-hidden='true' size={22} />
         </RedditShareButton>
         <FacebookShareButton aria-label='Facebook' title={title} url={url}>
-          <FacebookIcon size={22} />
+          <FacebookIcon aria-hidden='true' size={22} />
         </FacebookShareButton>
         <LinkedinShareButton aria-label='LinkedIn' title={title} url={url}>
-          <LinkedinIcon size={22} />
+          <LinkedinIcon aria-hidden='true' size={22} />
         </LinkedinShareButton>
         <EmailShareButton aria-label='Email' title={title} url={url}>
-          <EmailIcon size={22} />
+          <EmailIcon aria-hidden='true' size={22} />
         </EmailShareButton>
       </div>
     </div>

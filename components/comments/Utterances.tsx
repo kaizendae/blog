@@ -1,58 +1,41 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
-
 import siteMetadata from '@/data/siteMetadata';
 
-interface Props {
-  issueTerm: string;
-}
+const config = siteMetadata.comment.utterancesConfig;
 
-const Utterances = ({ issueTerm }: Props) => {
-  const [enableLoadComments, setEnabledLoadComments] = useState(true);
-  const { theme, resolvedTheme } = useTheme();
+export default function Utterances({ issueTerm }: { issueTerm: string }) {
+  const [loaded, setLoaded] = useState(false);
+  const commentsRef = useRef<HTMLDivElement>(null);
+  const { resolvedTheme } = useTheme();
   const commentsTheme =
-    theme === 'dark' || resolvedTheme === 'dark'
-      ? siteMetadata.comment.utterancesConfig.darkTheme
-      : siteMetadata.comment.utterancesConfig.theme;
+    resolvedTheme === 'dark'
+      ? config.darkTheme || 'github-dark'
+      : config.theme || 'github-light';
 
-  const COMMENTS_ID = 'comments-container';
-
-  const LoadComments = useCallback(() => {
-    setEnabledLoadComments(false);
+  useEffect(() => {
+    if (!loaded) return;
+    const container = commentsRef.current;
     const script = document.createElement('script');
     script.src = 'https://utteranc.es/client.js';
-    script.setAttribute('repo', siteMetadata.comment.utterancesConfig.repo);
+    script.setAttribute('repo', config.repo);
     script.setAttribute('issue-term', issueTerm);
-    script.setAttribute('label', siteMetadata.comment.utterancesConfig.label);
+    if (config.label) script.setAttribute('label', config.label);
     script.setAttribute('theme', commentsTheme);
-    script.setAttribute('crossorigin', 'anonymous');
+    script.crossOrigin = 'anonymous';
     script.async = true;
+    container.appendChild(script);
+    return () => container.replaceChildren();
+  }, [loaded, commentsTheme, issueTerm]);
 
-    const comments = document.getElementById(COMMENTS_ID);
-    if (comments) comments.appendChild(script);
-
-    return () => {
-      const comments = document.getElementById(COMMENTS_ID);
-      if (comments) comments.innerHTML = '';
-    };
-  }, [commentsTheme, issueTerm]);
-
-  // Reload on theme change
-  useEffect(() => {
-    const iframe = document.querySelector('iframe.utterances-frame');
-    if (!iframe) return;
-    LoadComments();
-  }, [LoadComments]);
-
-  // Added `relative` to fix a weird bug with `utterances-frame` position
   return (
     <div className='pt-6 pb-6 text-center text-gray-700 dark:text-gray-300'>
-      {enableLoadComments && (
-        <button onClick={LoadComments}>Load Comments</button>
+      {!loaded && (
+        <button type='button' onClick={() => setLoaded(true)}>
+          Load Comments
+        </button>
       )}
-      <div className='utterances-frame relative' id={COMMENTS_ID} />
+      <div className='utterances-frame relative' ref={commentsRef} />
     </div>
   );
-};
-
-export default Utterances;
+}

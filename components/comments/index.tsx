@@ -1,5 +1,6 @@
 import siteMetadata from '@/data/siteMetadata';
 import dynamic from 'next/dynamic';
+import { commentsEnabled } from '@/lib/utils/commentsEnabled';
 import { PostFrontMatter } from 'types/PostFrontMatter';
 
 interface Props {
@@ -26,33 +27,21 @@ const DisqusComponent = dynamic(
 );
 
 const Comments = ({ frontMatter }: Props) => {
-  let term;
-  switch (
-    siteMetadata.comment.giscusConfig.mapping ||
-    siteMetadata.comment.utterancesConfig.issueTerm
-  ) {
-    case 'pathname':
-      term = frontMatter.slug;
-      break;
-    case 'url':
-      term = window.location.href;
-      break;
-    case 'title':
-      term = frontMatter.title;
-      break;
-  }
+  if (!commentsEnabled) return null;
+
+  const { provider, utterancesConfig } = siteMetadata.comment;
+  const { slug, title } = frontMatter;
+  let issueTerm = utterancesConfig?.issueTerm;
+  if (issueTerm === 'pathname') issueTerm = slug;
+  if (issueTerm === 'title') issueTerm = title;
+
   return (
-    <div id='comment'>
-      {siteMetadata.comment && siteMetadata.comment.provider === 'giscus' && (
-        <GiscusComponent mapping={term} />
+    <div id='comment' key={slug}>
+      {provider === 'giscus' && <GiscusComponent />}
+      {provider === 'utterances' && (
+        <UtterancesComponent issueTerm={issueTerm} />
       )}
-      {siteMetadata.comment &&
-        siteMetadata.comment.provider === 'utterances' && (
-          <UtterancesComponent issueTerm={term} />
-        )}
-      {siteMetadata.comment && siteMetadata.comment.provider === 'disqus' && (
-        <DisqusComponent frontMatter={frontMatter} />
-      )}
+      {provider === 'disqus' && <DisqusComponent frontMatter={frontMatter} />}
     </div>
   );
 };

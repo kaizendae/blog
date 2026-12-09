@@ -8,7 +8,7 @@ import ThemeSwitch from './ThemeSwitch';
 export default function LayoutWrapper({ children }: { children: ReactNode }) {
   const { pathname } = useRouter();
   return (
-    <div className='journal-shell'>
+    <div className='journal-shell' id='top' tabIndex={-1}>
       <a lang='en' className='skip-link' href='#main'>
         Skip to content
       </a>
@@ -32,7 +32,9 @@ export default function LayoutWrapper({ children }: { children: ReactNode }) {
           <ThemeSwitch />
         </nav>
       </header>
-      <main id='main'>{children}</main>
+      <main id='main' tabIndex={-1}>
+        {children}
+      </main>
       <Footer />
     </div>
   );

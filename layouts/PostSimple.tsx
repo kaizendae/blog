@@ -30,7 +30,7 @@ export default function PostLayout({
   return (
     <SectionContainer>
       <BlogSEO url={`${siteMetadata.siteUrl}/blog/${slug}`} {...frontMatter} />
-      <ScrollTopAndComment />
+      <ScrollTopAndComment arabic={arabic} />
       <article
         lang={lang}
         dir={arabic ? 'rtl' : 'ltr'}
