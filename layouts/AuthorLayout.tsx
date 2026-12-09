@@ -47,13 +47,18 @@ export default function AuthorLayout({
       />
       <div className='notebook'>
         <section className='author-note' aria-labelledby='author-name'>
+          <p className='author-kicker'>
+            Senior DevOps · Kubestronaut · Morocco
+          </p>
           <h1 id='author-name'>{name}</h1>
           <p>
             I’m a Senior DevOps Engineer at Thmanyah. I write about the systems
             I run and the things I have to figure out along the way.
           </p>
           <div className='about-links'>
-            <a href={resume}>My résumé (PDF)</a>
+            <a href={resume}>
+              My résumé (PDF) <span aria-hidden='true'>↗</span>
+            </a>
           </div>
         </section>
         <section className='writing-index' aria-labelledby='writing-title'>
@@ -64,11 +69,21 @@ export default function AuthorLayout({
               lang={lead.lang}
               dir={isArabic(lead.lang) ? 'rtl' : 'ltr'}
             >
-              <PostDate post={lead} />
+              <div className='lead-meta'>
+                <span className='lead-badge'>Featured</span>
+                <span aria-hidden='true'>·</span>
+                <PostDate post={lead} />
+              </div>
               <h3>
                 <Link href={'/blog/' + lead.slug}>{lead.title}</Link>
               </h3>
               {lead.excerpt && <p>{lead.excerpt}</p>}
+              <Link className='lead-cta' href={'/blog/' + lead.slug}>
+                Read essay{' '}
+                <span className='arrow' aria-hidden='true'>
+                  →
+                </span>
+              </Link>
             </article>
           )}
           <ul className='entry-list'>
@@ -87,7 +102,10 @@ export default function AuthorLayout({
             ))}
           </ul>
           <Link className='archive-link' href='/blog'>
-            Browse all articles
+            Browse all articles{' '}
+            <span className='arrow' aria-hidden='true'>
+              →
+            </span>
           </Link>
         </section>
         <div className='community-note'>{children}</div>

@@ -14,7 +14,11 @@ export default function LayoutWrapper({ children }: { children: ReactNode }) {
       </a>
       <header lang='en' className='masthead'>
         <Link href='/' className='wordmark' aria-label='Kaizendae, home'>
-          Kaizendae
+          <span className='edition-dot' aria-hidden='true' />
+          <span>Kaizendae</span>
+          <span className='edition-colophon' aria-hidden='true'>
+            / notes
+          </span>
         </Link>
         <nav aria-label='Main navigation'>
           {headerNavLinks.map(link => (

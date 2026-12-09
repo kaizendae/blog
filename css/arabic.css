@@ -5,7 +5,8 @@
 
 .blog-article:lang(ar),
 .archive-rows article:lang(ar) {
-  font-family: 'Geeza Pro', 'Noto Naskh Arabic', Tahoma, sans-serif;
+  font-family: 'IBM Plex Sans Arabic', 'Literata Variable', 'Geeza Pro',
+    sans-serif;
   text-align: start;
 }
 
@@ -13,10 +14,17 @@
 .archive-rows article:lang(ar) :is(h2, time) {
   font-family: inherit;
   letter-spacing: normal;
-  line-height: 1.55;
+  line-height: 1.5;
+}
+
+.blog-article:lang(ar) .reading-head h1 {
+  font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+  font-weight: 600;
 }
 
 .blog-article:lang(ar) .prose {
+  font-size: 1.08rem;
+  font-weight: 400;
   line-height: 1.95;
   overflow-wrap: anywhere;
 }
@@ -58,12 +66,14 @@
 }
 
 .writing-index [lang|='ar'] {
-  font-family: 'Geeza Pro', 'Noto Naskh Arabic', Tahoma, sans-serif;
+  font-family: 'IBM Plex Sans Arabic', 'Literata Variable', 'Geeza Pro',
+    sans-serif;
   letter-spacing: normal;
 }
 .lead-entry:lang(ar) :is(h3, p),
 .entry-list a span:lang(ar) {
-  font-family: 'Geeza Pro', 'Noto Naskh Arabic', Tahoma, sans-serif;
+  font-family: 'IBM Plex Sans Arabic', 'Literata Variable', 'Geeza Pro',
+    sans-serif;
   letter-spacing: normal;
-  line-height: 1.6;
+  line-height: 1.65;
 }
