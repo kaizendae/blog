@@ -27,7 +27,7 @@ The non-GitOps way would involve team members (or just one member) provisioning 
 
 Overall declaring infra and tracking it in Git, helps your team be less clumsy, rely less on human memory, and be more confident in the single source of truth(Git) that is sanitized by PRs. Ultimately avoid configuration drift and inconsistencies in your environments.
 
-In my pov this will only work for your team is disciplined enough to version all the changes and allow not changes to sweep imperatively.
+In my pov this will only work if your team is disciplined enough to version all the changes and allow no changes to sweep imperatively.
 
 ### The How?
 
@@ -58,7 +58,7 @@ If your Infrastructure as Code (IaC) consists of Kubernetes manifests, you can u
 
 This method is simple because it only requires adding one integration to your existing CD pipeline. The one-way push operation is simple and optimized, as it runs once per deployment and adds no stress to our network. it can also be used in Kubernetes and non-Kubernetes environments alike.
 
-This approaches has two drawbacks:
+This approach has two drawbacks:
 
 - To enable the CD steps to apply changes, you must share the credentials of your cloud environment or cluster access in the environment variables of your repository. which makes push-based less secure.
 - Since it's a one-way push, configuration drift can still occur if changes are made to the cluster manually or from other sources, which can negatively impact the consistency of your environment.
@@ -75,7 +75,7 @@ This approach has a flaw that only becomes problematic at large scales and with 
 
 ### Tips to Learn GitOps Fast
 
-As a beginner, I would recommend you to start with the push-based approach, as it's easier to setup and understand. Once you get the hang of it, you can move to the pull-based approach.
+As a beginner, I would recommend you to start with the push-based approach, as it's easier to set up and understand. Once you get the hang of it, you can move to the pull-based approach.
 
 **To achieve any progress**:
 
