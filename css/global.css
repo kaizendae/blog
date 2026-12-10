@@ -740,6 +740,11 @@ html body {
   padding-block: 1.25rem;
   border-top: 1px solid var(--rule);
 }
+.reading-share-label {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
 .reading-share > div {
   justify-content: flex-start;
 }

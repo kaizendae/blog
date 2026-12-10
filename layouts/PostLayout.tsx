@@ -134,10 +134,12 @@ export default function PostLayout({
               ))}
             </div>
           )}
-          <details className='reading-share'>
-            <summary>{arabic ? 'شارك المقال' : 'Share this article'}</summary>
+          <div className='reading-share'>
+            <span className='reading-share-label'>
+              {arabic ? 'شارك المقال' : 'Share this article'}
+            </span>
             <Share title={title} url={url} />
-          </details>
+          </div>
           {adjacent.map(({ post, label }) => (
             <div className='reading-neighbor' key={post.slug}>
               <span>{label}</span>
