@@ -5,6 +5,7 @@ import { BlogSEO } from '@/components/SEO';
 import Share from '@/components/Share';
 import Tag from '@/components/Tag';
 import TOCInline from '@/components/TOCInline';
+import ViewCounter from '@/components/ViewCounter';
 import { isArabic, postLanguage } from '@/lib/utils/postLanguage';
 import formatDate from '@/lib/utils/formatDate';
 import siteMetadata from '@/data/siteMetadata';
@@ -105,6 +106,7 @@ export default function PostLayout({
                   : readingTime.text}
               </span>
             )}
+            <ViewCounter slug={slug} track />
           </div>
         </header>
         {toc.length > 0 && (
