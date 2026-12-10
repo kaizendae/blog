@@ -45,7 +45,9 @@ export default function PostLayout({
                     {arabic ? 'تاريخ النشر' : 'Published on'}
                   </dt>
                   <dd className='text-base font-medium leading-6 text-gray-500 dark:text-gray-400'>
-                    <time dateTime={date}>{formatDate(date, lang)}</time>
+                    <time dateTime={date} lang='en' dir='ltr'>
+                      {formatDate(date)}
+                    </time>
                   </dd>
                 </div>
               </dl>

@@ -20,8 +20,8 @@ interface Props {
 
 function PostDate({ post }: { post: SelectedPost }) {
   return (
-    <time dateTime={post.date} lang={post.lang}>
-      {new Intl.DateTimeFormat(post.lang, {
+    <time dateTime={post.date} lang='en' dir='ltr'>
+      {new Intl.DateTimeFormat('en-US', {
         day: 'numeric',
         month: 'short',
         year: 'numeric',

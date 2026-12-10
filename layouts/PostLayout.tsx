@@ -91,7 +91,9 @@ export default function PostLayout({
                 )}
               </span>
             ))}
-            <time dateTime={date}>{formatDate(date, lang)}</time>
+            <time dateTime={date} lang='en' dir='ltr'>
+              {formatDate(date)}
+            </time>
             {minutes > 0 && (
               <span>
                 {arabic

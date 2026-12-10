@@ -79,7 +79,9 @@ export default function ListLayout({
                     <h2>
                       <Link href={`/blog/${slug}`}>{title}</Link>
                     </h2>
-                    <time dateTime={date}>{formatDate(date, lang)}</time>
+                    <time dateTime={date} lang='en' dir='ltr'>
+                      {formatDate(date)}
+                    </time>
                   </header>
                   {summary && <p className='archive-summary'>{summary}</p>}
                   {tags.length > 0 && (
