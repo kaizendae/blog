@@ -11,7 +11,7 @@ const messages: Record<SubscriptionState, string> = {
   error: 'We couldn’t complete your subscription. Please try again.',
 };
 
-const NewsletterForm = ({ title = 'To not miss future lessons 👇' }) => {
+const NewsletterForm = ({ title = 'Get new posts by email' }) => {
   const [state, setState] = useState<SubscriptionState>('idle');
   const pending = useRef(false);
   const subscribed = state === 'success';
@@ -56,7 +56,7 @@ const NewsletterForm = ({ title = 'To not miss future lessons 👇' }) => {
             autoComplete='email'
             className='w-72 max-w-full rounded-md px-4 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-neutral-700 dark:bg-black dark:focus:ring-neutral-300'
             name='email'
-            placeholder={subscribed ? 'Subscribed' : 'hey@gmail.com'}
+            placeholder={subscribed ? 'Subscribed' : 'you@example.com'}
             required
             type='email'
             readOnly={state === 'pending'}
@@ -69,7 +69,7 @@ const NewsletterForm = ({ title = 'To not miss future lessons 👇' }) => {
             type='submit'
             disabled={state === 'pending' || subscribed}
           >
-            {subscribed ? 'Thank you!' : 'Get updates'}
+            {subscribed ? 'Subscribed' : 'Subscribe'}
           </button>
         </div>
       </form>

@@ -65,15 +65,13 @@
   min-width: 0;
 }
 
-.writing-index [lang|='ar'] {
+.entry-list li:lang(ar) span {
   font-family: 'IBM Plex Sans Arabic', 'Literata Variable', 'Geeza Pro',
     sans-serif;
   letter-spacing: normal;
+  line-height: 1.6;
 }
-.lead-entry:lang(ar) :is(h3, p),
-.entry-list a span:lang(ar) {
-  font-family: 'IBM Plex Sans Arabic', 'Literata Variable', 'Geeza Pro',
-    sans-serif;
-  letter-spacing: normal;
-  line-height: 1.65;
+.entry-list li:lang(ar) time,
+.archive-rows article:lang(ar) time {
+  font-family: var(--sans);
 }

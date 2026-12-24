@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { useRouter } from 'next/router';
 import headerNavLinks from '@/data/headerNavLinks';
 import Footer from './Footer';
+import KaizenWordmark from './KaizenWordmark';
 import Link from './Link';
 import ThemeSwitch from './ThemeSwitch';
 
@@ -14,11 +15,7 @@ export default function LayoutWrapper({ children }: { children: ReactNode }) {
       </a>
       <header lang='en' className='masthead'>
         <Link href='/' className='wordmark' aria-label='Kaizendae, home'>
-          <span className='edition-dot' aria-hidden='true' />
-          <span>Kaizendae</span>
-          <span className='edition-colophon' aria-hidden='true'>
-            / notes
-          </span>
+          <KaizenWordmark />
         </Link>
         <nav aria-label='Main navigation'>
           {headerNavLinks.map(link => (
