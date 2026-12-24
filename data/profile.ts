@@ -1,29 +1,40 @@
 // Shown on the landing page. Keep every claim in step with public/static/resume.pdf.
 
+const elham = {
+  name: 'Elham',
+  url: 'https://elham.sa',
+  icon: '/static/companies/elham.png',
+};
+const thmanyah = {
+  name: 'Thmanyah',
+  url: 'https://app.thmanyah.com/',
+  icon: '/static/companies/thmanyah.png',
+};
+
 export const selectedWork = [
   {
-    title: 'A learning platform ready for 200,000 concurrent users',
-    company: 'Elham',
+    title: 'Ready for 200,000 concurrent users',
+    companies: [elham, thmanyah],
     description:
-      'I led infrastructure for a platform with 500+ tenants and worked with the backend team to remove the bottlenecks that stood in the way.',
+      'At Elham, I helped scale a learning platform with 500+ tenants to 200,000 concurrent users. At Thmanyah, I tuned services and clusters for 4x traffic peaks.',
   },
   {
-    title: 'Recovery across regions, DNS across zones',
-    company: 'Thmanyah',
+    title: 'Prepared for outages across zones and regions',
+    companies: [thmanyah],
     description:
-      'I set up cross-region backups for Aurora, turned on S3 versioning, and spread cluster DNS across zones to reduce dependence on any single one.',
+      'I built reliable infrastructure for Thmanyah by spreading load across availability zones, and work on disaster recovery with cross-region backups and recovery checks.',
   },
   {
-    title: 'Lower cloud bills, more than once',
-    company: 'Elham, Thmanyah',
+    title: '60% lower cloud bills without losing headroom',
+    companies: [elham, thmanyah],
     description:
-      'I have repeatedly cut cloud costs by optimizing both the infrastructure and the workloads that run on it, so capacity matches real demand.',
+      'I cut cloud spend by 60% at Elham by matching capacity to real traffic. At Thmanyah, I optimized the podcast platform to save $40k a year.',
   },
   {
-    title: 'One way to deploy to every cluster',
-    company: 'Elham',
+    title: 'Guardrails that help teams ship safely',
+    companies: [elham, thmanyah],
     description:
-      'I standardized Kubernetes deployments with Flux and GitOps, automated releases with GitHub Actions, and set up Prometheus, Grafana and Loki to diagnose issues.',
+      'I set deployment standards with product teams. I also build AI agent skills and workflows that help teams adopt the standards and spot problems early.',
   },
 ];
 
@@ -34,7 +45,7 @@ export const experience = [
   {
     company: 'Thmanyah',
     role: 'Senior DevOps Engineer',
-    period: '2025 – now',
+    period: '2025 – present',
   },
   { company: 'Elham', role: 'DevOps Lead', period: '2024 – 2025' },
   {

@@ -29,9 +29,13 @@ export default function AuthorLayout({
         <section className='author-note'>
           <h1>{name}</h1>
           <p>
-            I’m a senior DevOps engineer at Thmanyah, based in Rabat. I work on
-            Kubernetes and AWS: systems that stay up under load, recover
-            quickly, and don’t waste money.
+            I’m a senior DevOps engineer based in Rabat, working at Thmanyah,
+            one of the Arab world’s largest media platforms. I build Kubernetes
+            and AWS platforms that hold up under traffic spikes, recover fast,
+            and don’t waste money.
+          </p>
+          <p className='credentials'>
+            CNCF Kubestronaut · AWS Certified Solutions Architect
           </p>
           <div className='contact-links'>
             <EmailMenu email={email} />
@@ -42,11 +46,21 @@ export default function AuthorLayout({
         <section className='home-section' aria-labelledby='work-title'>
           <h2 id='work-title'>Selected work</h2>
           <ul className='work-list'>
-            {selectedWork.map(({ title, company, description }) => (
+            {selectedWork.map(({ title, companies, description }) => (
               <li key={title}>
                 <h3>{title}</h3>
                 <p>{description}</p>
-                <span>{company}</span>
+                <div className='work-companies'>
+                  {companies.map(({ name, url, icon }) => (
+                    <Link key={name} href={url}>
+                      <img src={icon} alt='' width={18} height={18} />
+                      {name}
+                      <svg viewBox='0 0 10 10' aria-hidden='true'>
+                        <path d='M2 8 8 2M3.2 2H8v4.8' />
+                      </svg>
+                    </Link>
+                  ))}
+                </div>
               </li>
             ))}
           </ul>
