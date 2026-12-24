@@ -1,9 +1,9 @@
 const siteMetadata = {
-  title: 'Abdelati EL ASRI',
-  author: 'Abdelati EL ASRI',
-  headerTitle: 'Abdelati EL ASRI',
+  title: 'Abdelati El Asri',
+  author: 'Abdelati El Asri',
+  headerTitle: 'Abdelati El Asri',
   description:
-    'I am Abdelati a software engineer, I love to build things and share my knowledge with others.',
+    'The personal site of Abdelati El Asri, a senior DevOps engineer based in Rabat, Morocco.',
   language: 'en-us',
   theme: 'system', // system, dark or light
   siteUrl: 'https://www.kaizendae.com',
