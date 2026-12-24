@@ -6,17 +6,17 @@ const NAME = 'Kaizendae';
 
 // Milliseconds. The two pauses fall where the runner is back at the crossing.
 const OPENING = 1600;
-const TO_LOOP = 1100;
-const DEV_LAP = 1500;
-const DEV_PAUSE = 400;
-const OPS_LAP = 1350;
-const OPS_PAUSE = 800;
-const TO_NAME = 1150;
+const TO_LOOP = 800;
+const DEV_LAP = 1000;
+const DEV_PAUSE = 150;
+const OPS_LAP = 900;
+const OPS_PAUSE = 400;
+const TO_NAME = 800;
 const REST = 4500;
 
 const PAD = 38; // room around the name for glow and stray characters
 const CORE = 46; // characters that draw the loop
-const DUST = 260; // characters that drift beside it
+const DUST = 120; // characters that drift beside it
 const LINE = 3; // thickness of the loop
 const TRAIL = 0.3; // share of the loop lit behind the runner
 const DUST_GLYPHS = ['.', '·', '/', '+', '0', '1', '<', '>'];
@@ -308,7 +308,7 @@ export default function KaizenWordmark() {
         });
 
         // Each half lights up when its lap is complete.
-        context.font = `600 8px ${MONO}`;
+        context.font = `600 10px ${MONO}`;
         const middle = height / 2 + 0.5;
         const devLit = ease((runner - 0.44) / 0.06);
         const opsLit = ease((runner - 0.94) / 0.06);
