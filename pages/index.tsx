@@ -6,6 +6,18 @@ import { InferGetStaticPropsType } from 'next';
 import { AuthorFrontMatter } from 'types/AuthorFrontMatter';
 
 const RECENT_POSTS = 4;
+const PERSONAL_TAGS = new Set([
+  'personal',
+  'lifestyle',
+  'minimalism',
+  'wellness',
+  'reading',
+  'books',
+]);
+
+const isPersonalPost = (post: { category?: string; tags?: string[] }) =>
+  post.category === 'personal' ||
+  (post.tags || []).some(tag => PERSONAL_TAGS.has(tag.toLowerCase()));
 
 export async function getStaticProps() {
   const { mdxSource, frontMatter } = await getFileBySlug<AuthorFrontMatter>(
@@ -14,8 +26,12 @@ export async function getStaticProps() {
   );
   const posts = await getAllFilesFrontMatter('blog');
   const recentPosts = posts
-    // List a translated post once, in English. It links to the other edition.
-    .filter(post => !(post.alternateEdition && isArabic(postLanguage(post))))
+    // Show only technical articles on the landing page; personal essays live in /blog.
+    .filter(
+      post =>
+        !isPersonalPost(post) &&
+        !(post.alternateEdition && isArabic(postLanguage(post))),
+    )
     .slice(0, RECENT_POSTS)
     .map(post => ({
       title: post.title,

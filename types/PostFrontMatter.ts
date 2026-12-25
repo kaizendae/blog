@@ -4,6 +4,7 @@ export type PostFrontMatter = {
   alternateEdition?: { lang: string; slug: string; label: string };
   date: string;
   tags: string[];
+  category?: 'technical' | 'personal';
   lastmod?: string;
   draft?: boolean;
   summary?: string;
@@ -12,7 +13,12 @@ export type PostFrontMatter = {
   socialImage?: string;
   authors?: string[];
   layout?: string;
-  readingTime: any;
+  readingTime: {
+    text: string;
+    minutes: number;
+    time: number;
+    words: number;
+  };
   canonicalUrl?: string;
   slug: string;
   fileName: string;

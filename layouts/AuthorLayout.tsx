@@ -100,10 +100,6 @@ export default function AuthorLayout({
         </section>
         <section className='home-section' aria-labelledby='writing-title'>
           <h2 id='writing-title'>Recent writing</h2>
-          <p className='section-note'>
-            Notes on Kubernetes, platform engineering and reliability, and
-            personal essays on books and simple living. Some are also in Darija.
-          </p>
           <ul className='entry-list'>
             {recentPosts.map(({ slug, title, date, lang }) => (
               <li key={slug} lang={lang} dir={isArabic(lang) ? 'rtl' : 'ltr'}>

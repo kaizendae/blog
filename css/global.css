@@ -425,11 +425,6 @@ html body {
 .archive-link {
   font: 500 0.95rem/1.45 var(--sans);
 }
-.section-note {
-  margin-top: 0.4rem;
-  color: var(--muted);
-  font-size: 1rem;
-}
 .newsletter {
   margin-top: 2.5rem;
   font: 0.95rem/1.5 var(--sans);
