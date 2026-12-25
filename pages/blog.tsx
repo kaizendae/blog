@@ -42,11 +42,7 @@ export default function Blog({
         pagination={pagination}
         title='Writing'
       />
-      {siteMetadata.newsletter?.provider && (
-        <div className='flex items-center justify-center pt-4'>
-          <NewsletterForm />
-        </div>
-      )}
+      {siteMetadata.newsletter?.provider && <NewsletterForm />}
     </>
   );
 }

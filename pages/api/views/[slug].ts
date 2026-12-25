@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import movedPosts from '@/data/movedPosts';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 const SLUG_PATTERN = /^[a-zA-Z0-9_-]{1,120}$/;
@@ -35,6 +36,12 @@ async function upstashCommand<T = unknown>(
   return data.result ?? null;
 }
 
+/** A moved article keeps the count from its old address. */
+function countedSlug(slug: string): string {
+  const moved = Object.entries(movedPosts).find(([, to]) => to === slug);
+  return moved ? moved[0] : slug;
+}
+
 function getVisitorHash(req: NextApiRequest): string {
   const forwarded = req.headers['x-forwarded-for'];
   const rawIp = Array.isArray(forwarded)
@@ -60,6 +67,7 @@ export default async function handler(
     return res.status(400).json({ error: 'Invalid slug' });
   }
 
+  const slug = countedSlug(rawSlug);
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
 
@@ -67,7 +75,7 @@ export default async function handler(
     return res.status(200).json({ views: null });
   }
 
-  const viewsKey = `views:${rawSlug}`;
+  const viewsKey = `views:${slug}`;
 
   try {
     if (req.method === 'GET') {
@@ -82,7 +90,7 @@ export default async function handler(
       return res.status(200).json({ views: Number(current) || 0 });
     }
 
-    const dedupKey = `dedup:${getVisitorHash(req)}:${rawSlug}`;
+    const dedupKey = `dedup:${getVisitorHash(req)}:${slug}`;
     const isNewView = await upstashCommand<string>(url, token, [
       'SET',
       dedupKey,

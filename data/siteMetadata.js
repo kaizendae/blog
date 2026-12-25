@@ -16,7 +16,7 @@ const siteMetadata = {
   twitter: 'https://twitter.com/kaizendae',
   facebook: 'https://facebook.com/kaizendae',
   youtube: 'https://youtube.com/@kaizendae',
-  linkedin: 'https://www.linkedin.com/in/abdelati-elasri/',
+  linkedin: 'https://www.linkedin.com/in/elasri-abdelati/',
   locale: 'en-US',
   analytics: {
     // If you want to use an analytics provider you have to add it to the

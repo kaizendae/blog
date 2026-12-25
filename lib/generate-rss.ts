@@ -1,11 +1,16 @@
 import { escape } from '@/lib/utils/htmlEscaper';
 
+import movedPosts from '@/data/movedPosts';
 import siteMetadata from '@/data/siteMetadata';
 import { PostFrontMatter } from 'types/PostFrontMatter';
 
+// The id of an article must never change, even if its address does.
+const feedId = (slug: string) =>
+  Object.entries(movedPosts).find(([, to]) => to === slug)?.[0] || slug;
+
 const generateRssItem = (post: PostFrontMatter) => `
   <item>
-    <guid>${siteMetadata.siteUrl}/blog/${post.slug}</guid>
+    <guid>${siteMetadata.siteUrl}/blog/${feedId(post.slug)}</guid>
     <title>${escape(post.title)}</title>
     <link>${siteMetadata.siteUrl}/blog/${post.slug}</link>
     ${post.summary && `<description>${escape(post.summary)}</description>`}

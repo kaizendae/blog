@@ -7,6 +7,7 @@ import {
   getFileBySlug,
   getFiles,
 } from '@/lib/mdx';
+import { isArabic, postLanguage, postsIn } from '@/lib/utils/postLanguage';
 import fs from 'fs';
 import { GetStaticProps, InferGetStaticPropsType } from 'next';
 import { AuthorFrontMatter } from 'types/AuthorFrontMatter';
@@ -36,9 +37,14 @@ export const getStaticProps: GetStaticProps<{
 }> = async ({ params }) => {
   const slug = (params.slug as string[]).join('/');
   const allPosts = await getAllFilesFrontMatter('blog');
-  const postIndex = allPosts.findIndex(post => formatSlug(post.slug) === slug);
-  const prev: { slug: string; title: string } = allPosts[postIndex + 1] || null;
-  const next: { slug: string; title: string } = allPosts[postIndex - 1] || null;
+  // Suggest the next articles in the language of this one.
+  const current = allPosts.find(post => formatSlug(post.slug) === slug);
+  const neighbors = postsIn(allPosts, isArabic(postLanguage(current ?? {})));
+  const postIndex = neighbors.findIndex(post => formatSlug(post.slug) === slug);
+  const prev: { slug: string; title: string } =
+    neighbors[postIndex + 1] || null;
+  const next: { slug: string; title: string } =
+    neighbors[postIndex - 1] || null;
   const post = await getFileBySlug<PostFrontMatter>('blog', slug);
   // Drawn by `npm run social-cards`. Without one, the site card is used.
   const socialImage = `/static/social/${slug}.png`;

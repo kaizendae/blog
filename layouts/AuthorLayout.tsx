@@ -1,7 +1,9 @@
 import EmailMenu from '@/components/EmailMenu';
 import Link from '@/components/Link';
+import NewsletterForm from '@/components/NewsletterForm';
 import { PageSEO } from '@/components/SEO';
 import { experience, selectedWork, skills, talk } from '@/data/profile';
+import siteMetadata from '@/data/siteMetadata';
 import formatDate from '@/lib/utils/formatDate';
 import { isArabic } from '@/lib/utils/postLanguage';
 import { AuthorFrontMatter } from 'types/AuthorFrontMatter';
@@ -98,6 +100,10 @@ export default function AuthorLayout({
         </section>
         <section className='home-section' aria-labelledby='writing-title'>
           <h2 id='writing-title'>Recent writing</h2>
+          <p className='section-note'>
+            Notes on Kubernetes and DevOps, and personal essays on books and
+            simple living. Some are also in Darija.
+          </p>
           <ul className='entry-list'>
             {recentPosts.map(({ slug, title, date, lang }) => (
               <li key={slug} lang={lang} dir={isArabic(lang) ? 'rtl' : 'ltr'}>
@@ -116,6 +122,7 @@ export default function AuthorLayout({
           <Link className='archive-link' href='/blog'>
             All writing
           </Link>
+          {siteMetadata.newsletter?.provider && <NewsletterForm />}
         </section>
       </div>
     </>

@@ -1,3 +1,4 @@
+const movedPosts = require('./data/movedPosts');
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
 });
@@ -63,6 +64,13 @@ module.exports = withBundleAnalyzer({
   },
   images: {
     domains: ['firebasestorage.googleapis.com'],
+  },
+  async redirects() {
+    return Object.entries(movedPosts).map(([from, to]) => ({
+      source: `/blog/${from}`,
+      destination: `/blog/${to}`,
+      permanent: true,
+    }));
   },
   async headers() {
     return [

@@ -154,7 +154,7 @@ export default function PostLayout({
             <Link href={arabic ? '/blog?lang=ar' : '/blog'}>
               {arabic ? 'جميع المقالات' : 'All writing'}
             </Link>
-            <Link href={repo + '/blob/master/data/blog/' + fileName}>
+            <Link href={repo + '/blob/main/data/blog/' + fileName}>
               {arabic ? 'المصدر على GitHub' : 'View source'}
             </Link>
             <Link

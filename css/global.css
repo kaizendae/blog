@@ -443,6 +443,49 @@ html body {
 .archive-link {
   font: 500 0.95rem/1.45 var(--sans);
 }
+.section-note {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.newsletter {
+  margin-top: 2.5rem;
+  font: 0.95rem/1.5 var(--sans);
+}
+.newsletter-title {
+  font-weight: 600;
+}
+.newsletter form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block: 0.6rem 0.4rem;
+}
+.newsletter label {
+  flex: 0 1 19rem;
+}
+.newsletter input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.newsletter button {
+  padding: 0.55rem 1.15rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 500;
+}
+.newsletter button:hover:not(:disabled) {
+  background: var(--accent);
+}
+.newsletter button:disabled {
+  opacity: 0.6;
+}
 .archive {
   max-width: 52rem;
   margin: auto;

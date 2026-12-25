@@ -45,16 +45,13 @@ const NewsletterForm = ({ title = 'Get new posts by email' }) => {
   };
 
   return (
-    <div className='min-w-0 max-w-full'>
-      <div className='pb-1 text-lg font-semibold text-gray-800 dark:text-gray-100'>
-        {title}
-      </div>
-      <form className='flex flex-col sm:flex-row' onSubmit={subscribe}>
-        <label className='min-w-0'>
+    <div className='newsletter'>
+      <p className='newsletter-title'>{title}</p>
+      <form onSubmit={subscribe}>
+        <label>
           <span className='sr-only'>Email address</span>
           <input
             autoComplete='email'
-            className='w-72 max-w-full rounded-md px-4 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-neutral-700 dark:bg-black dark:focus:ring-neutral-300'
             name='email'
             placeholder={subscribed ? 'Subscribed' : 'you@example.com'}
             required
@@ -63,22 +60,11 @@ const NewsletterForm = ({ title = 'Get new posts by email' }) => {
             disabled={subscribed}
           />
         </label>
-        <div className='mt-2 flex rounded-md shadow-sm sm:mt-0 sm:ml-3'>
-          <button
-            className='w-full rounded-md bg-neutral-800 py-2 px-4 font-medium text-white hover:bg-black focus:outline-none focus:ring-2 focus:ring-neutral-700 focus:ring-offset-2 disabled:cursor-default dark:bg-neutral-200 dark:text-neutral-900 dark:ring-offset-black dark:hover:bg-white dark:focus:ring-neutral-300 sm:py-0'
-            type='submit'
-            disabled={state === 'pending' || subscribed}
-          >
-            {subscribed ? 'Subscribed' : 'Subscribe'}
-          </button>
-        </div>
+        <button type='submit' disabled={state === 'pending' || subscribed}>
+          {subscribed ? 'Subscribed' : 'Subscribe'}
+        </button>
       </form>
-      <div
-        role='status'
-        className='max-w-sm text-sm font-semibold text-neutral-800 dark:text-neutral-200'
-      >
-        {messages[state]}
-      </div>
+      <p role='status'>{messages[state]}</p>
     </div>
   );
 };
@@ -86,9 +72,5 @@ const NewsletterForm = ({ title = 'Get new posts by email' }) => {
 export default NewsletterForm;
 
 export const BlogNewsletterForm = ({ title }) => (
-  <div className='flex items-center justify-center'>
-    <div className='min-w-0 max-w-full bg-gray-100 p-6 dark:bg-gray-800 sm:px-14 sm:py-8'>
-      <NewsletterForm title={title} />
-    </div>
-  </div>
+  <NewsletterForm title={title} />
 );
