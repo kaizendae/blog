@@ -36,14 +36,14 @@ const LOOSE_ALPHA = 0.55;
 const LOOSE_ALPHA_NAME = 0.3;
 
 // Milliseconds. The two pauses fall where the sun is back at the crossing.
-const OPENING = 1600;
+const OPENING = 1400;
 const TO_LOOP = 900;
 const DEV_LAP = 1000;
 const DEV_PAUSE = 120;
 const OPS_LAP = 900;
 const OPS_PAUSE = 330;
 const TO_NAME = 850;
-const REST = 4500;
+const REPLAY_COOLDOWN = 600;
 
 const PAD = 38; // room around the name for the sun and stray doodles
 const LINE = 2.5; // thickness of the ink on the loop
@@ -79,6 +79,58 @@ const LONGEST = 24;
 type RGB = [number, number, number];
 type Line = number[][];
 
+interface Palette {
+  accent: RGB;
+  glow: RGB;
+  pencil: RGB;
+  looseInk: RGB;
+  looseName: RGB;
+}
+
+interface Stroke {
+  points: { x: number; y: number; u: number }[];
+  index: number;
+  bend: number;
+  delay: number;
+}
+
+interface DoodleShape {
+  u: number;
+  drawing: Path2D;
+  x: number;
+  y: number;
+  angle: number;
+}
+
+interface CachedGeometry {
+  width: number;
+  height: number;
+  ratio: number;
+  scale: number;
+  firm: Line[];
+  loose: Line[];
+  strokes: Stroke[];
+  letterGroups: Stroke[][];
+  doodles: DoodleShape[];
+}
+
+let staticPaths: {
+  dev: Path2D;
+  ops: Path2D;
+  doodles: Path2D[];
+} | null = null;
+
+function getStaticPaths() {
+  if (!staticPaths) {
+    staticPaths = {
+      dev: new Path2D(DEV),
+      ops: new Path2D(OPS),
+      doodles: DOODLES.map(([, drawing]) => new Path2D(drawing)),
+    };
+  }
+  return staticPaths;
+}
+
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (value: number) => {
   const t = clamp(value);
@@ -95,6 +147,20 @@ const toRgb = (hex: string): RGB => {
   const value = parseInt(hex.trim().slice(1), 16);
   return [value >> 16, (value >> 8) & 255, value & 255];
 };
+
+function readPalette(element: HTMLElement): Palette {
+  const theme = getComputedStyle(element);
+  const paper = toRgb(theme.getPropertyValue('--paper'));
+  const accent = toRgb(theme.getPropertyValue('--accent'));
+  const glow = toRgb(theme.getPropertyValue('--spark'));
+  return {
+    accent,
+    glow,
+    pencil: blend(paper, toRgb(theme.getPropertyValue('--muted')), 0.45),
+    looseInk: blend(paper, accent, LOOSE_ALPHA),
+    looseName: blend(paper, accent, LOOSE_ALPHA_NAME),
+  };
+}
 
 /** Grow past full size, then settle. */
 const pop = (value: number) => {
@@ -161,7 +227,7 @@ function at(line: Line, u: number) {
 }
 
 /** Points along each outline of the name, and its share of the loop. */
-function traceName(scale: number) {
+function traceName(scale: number): Stroke[] {
   const outlines = NAME.flatMap((letter, index) =>
     letter.split(/(?=M)/).map(outline => {
       const path = document.createElementNS(
@@ -174,7 +240,7 @@ function traceName(scale: number) {
   );
   const total = outlines.reduce((sum, { length }) => sum + length, 0);
   let before = 0;
-  return outlines.map(({ path, index, length }, k) => {
+  return outlines.map(({ path, index, length }) => {
     const count = Math.ceil(length / SPACING);
     const points = Array.from({ length: count + 1 }, (_, i) => {
       const along = (i / count) * length;
@@ -182,13 +248,61 @@ function traceName(scale: number) {
       return { x: x * scale, y: y * scale, u: (before + along) / total };
     });
     before += length;
+    // Keep all subpaths of a letter (outer body + inner counter) bending together.
     return {
       points,
       index,
-      bend: k % 2 ? 6 : -6,
+      bend: (index % 2 ? 5.5 : -5.5) * scale,
       delay: index / (NAME.length - 1),
     };
   });
+}
+
+function buildGeometry(
+  width: number,
+  height: number,
+  ratio: number,
+): CachedGeometry {
+  const scale = width / NAME_WIDTH;
+  const loopHeight = height + 10 * scale;
+  const loop = traceLoop(width, loopHeight).map(([x, y]) => [
+    x,
+    y + (height - loopHeight) / 2,
+  ]);
+  const firm = redraw(loop, 1.7, 0.55 * scale, 0.2 * scale);
+  const loose = redraw(loop, 8.2, 1.3 * scale, 0.3 * scale);
+  const strokes = traceName(scale);
+  const letterGroups = NAME.map((_, letter) =>
+    strokes.filter(({ index }) => index === letter),
+  );
+  const { doodles: doodlePaths } = getStaticPaths();
+  const sideOffset = 7.5 * scale;
+  const doodles = DOODLES.map(([u], i) => {
+    const [x, y] = at(loop, u);
+    const [nextX, nextY] = at(loop, u + 0.004);
+    const run = Math.hypot(nextX - x, nextY - y) || 1;
+    // Outside the loop, clear of the labels.
+    const side = y > height / 2 === nextX > x ? sideOffset : -sideOffset;
+    return {
+      u,
+      drawing: doodlePaths[i],
+      x: x - ((nextY - y) / run) * side,
+      y: y + ((nextX - x) / run) * side,
+      angle: Math.sin(i * 5) * 0.5,
+    };
+  });
+
+  return {
+    width,
+    height,
+    ratio,
+    scale,
+    firm,
+    loose,
+    strokes,
+    letterGroups,
+    doodles,
+  };
 }
 
 export default function KaizenWordmark() {
@@ -197,64 +311,82 @@ export default function KaizenWordmark() {
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const rootEl = root.current;
     const label = name.current;
-    const context = canvas.current.getContext('2d');
-    if (still.matches || !context) return;
+    const canvasEl = canvas.current;
+    const context = canvasEl?.getContext('2d');
+    if (!rootEl || !label || !canvasEl || !context) return;
 
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     let timer = 0;
     let stopped = false;
+    let running = false;
     let visible = true;
-    let waiting = false;
+    let playedInitial = false;
+    let waitingForVisible = false;
+    let lastFinishedAt = -Infinity;
+    let geometry: CachedGeometry | null = null;
+    let palette = readPalette(rootEl);
+
+    const resetVisual = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      running = false;
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.clearRect(0, 0, canvasEl.width, canvasEl.height);
+      label.style.opacity = '';
+    };
+
+    const ensureGeometry = () => {
+      const { width, height } = rootEl.getBoundingClientRect();
+      const ratio = Math.min(3, window.devicePixelRatio || 1);
+      if (width <= 0 || height <= 0) return null;
+      if (
+        !geometry ||
+        Math.abs(geometry.width - width) > 0.5 ||
+        Math.abs(geometry.height - height) > 0.5 ||
+        geometry.ratio !== ratio
+      ) {
+        geometry = buildGeometry(width, height, ratio);
+        canvasEl.width = Math.round((width + PAD * 2) * ratio);
+        canvasEl.height = Math.round((height + PAD * 2) * ratio);
+      }
+      return geometry;
+    };
 
     const runLap = () => {
-      const { width, height } = root.current.getBoundingClientRect();
-      const ratio = Math.min(3, window.devicePixelRatio || 1);
-      const scale = width / NAME_WIDTH;
-      canvas.current.width = Math.round((width + PAD * 2) * ratio);
-      canvas.current.height = Math.round((height + PAD * 2) * ratio);
+      if (
+        stopped ||
+        running ||
+        still.matches ||
+        document.visibilityState === 'hidden'
+      ) {
+        return;
+      }
 
-      const theme = getComputedStyle(root.current);
-      const paper = toRgb(theme.getPropertyValue('--paper'));
-      const accent = toRgb(theme.getPropertyValue('--accent'));
-      const glow = toRgb(theme.getPropertyValue('--spark'));
-      const pencil = blend(
-        paper,
-        toRgb(theme.getPropertyValue('--muted')),
-        0.45,
-      );
-      const looseInk = blend(paper, accent, LOOSE_ALPHA);
-      const looseName = blend(paper, accent, LOOSE_ALPHA_NAME);
+      const geo = ensureGeometry();
+      if (!geo) return;
 
-      const loopHeight = height + 11;
-      const loop = traceLoop(width, loopHeight).map(([x, y]) => [
-        x,
-        y + (height - loopHeight) / 2,
-      ]);
-      const firm = redraw(loop, 1.7, 0.55, 0.2);
-      const loose = redraw(loop, 8.2, 1.3, 0.3);
-      const strokes = traceName(scale);
-      const dev = new Path2D(DEV);
-      const ops = new Path2D(OPS);
-      const doodles = DOODLES.map(([u, drawing], i) => {
-        const [x, y] = at(loop, u);
-        const [nextX, nextY] = at(loop, u + 0.004);
-        const run = Math.hypot(nextX - x, nextY - y) || 1;
-        // Outside the loop, clear of the labels.
-        const side = y > height / 2 === nextX > x ? 8 : -8;
-        return {
-          u,
-          drawing: new Path2D(drawing),
-          x: x - ((nextY - y) / run) * side,
-          y: y + ((nextX - x) / run) * side,
-          angle: Math.sin(i * 5) * 0.5,
-        };
-      });
+      running = true;
+      playedInitial = true;
+      palette = readPalette(rootEl);
+      const { dev, ops } = getStaticPaths();
+      const {
+        width,
+        height,
+        ratio,
+        scale,
+        firm,
+        loose,
+        strokes,
+        letterGroups,
+        doodles,
+      } = geo;
 
       const start = performance.now();
       const draw = (now: number) => {
-        if (stopped) return;
+        if (stopped || !running) return;
         let t = Math.max(0, now - start);
         const version = Math.floor(t / REDRAW_TIME) % REDRAWS;
 
@@ -262,18 +394,23 @@ export default function KaizenWordmark() {
         let formed = 1;
         let runner = 0;
         let finished = false;
+        let returning = false;
         let embers = 1; // the trail cools once the lap is complete
-        if (t < TO_LOOP) formed = t / TO_LOOP;
-        else if ((t -= TO_LOOP) < DEV_LAP) runner = 0.5 * ease(t / DEV_LAP);
-        else if ((t -= DEV_LAP) < DEV_PAUSE) runner = 0.5;
-        else if ((t -= DEV_PAUSE) < OPS_LAP)
+        if (t < TO_LOOP) {
+          formed = t / TO_LOOP;
+        } else if ((t -= TO_LOOP) < DEV_LAP) {
+          runner = 0.5 * ease(t / DEV_LAP);
+        } else if ((t -= DEV_LAP) < DEV_PAUSE) {
+          runner = 0.5;
+        } else if ((t -= DEV_PAUSE) < OPS_LAP) {
           runner = 0.5 + 0.5 * ease(t / OPS_LAP);
-        else if ((t -= OPS_LAP) < OPS_PAUSE) {
+        } else if ((t -= OPS_LAP) < OPS_PAUSE) {
           runner = 1;
           embers = 1 - ease(t / OPS_PAUSE);
         } else {
           runner = 1;
           embers = 0;
+          returning = true;
           formed = 1 - (t - OPS_PAUSE) / TO_NAME;
           finished = formed <= 0;
         }
@@ -282,21 +419,27 @@ export default function KaizenWordmark() {
         context.clearRect(0, 0, width + PAD * 2, height + PAD * 2);
         if (finished) {
           label.style.opacity = '';
-          schedule(REST);
+          running = false;
+          frame = 0;
+          lastFinishedAt = performance.now();
           return;
         }
+
+        const { accent, glow, pencil, looseInk, looseName } = palette;
+
         // The canvas starts and ends with the same drawing as the SVG.
         label.style.opacity = '0';
         context.translate(PAD, PAD);
         context.lineCap = 'round';
         context.lineJoin = 'round';
 
-        const progressOf = (delay: number) =>
-          ease(formed * 1.45 - delay * 0.45);
+        const progressOf = (delay: number) => {
+          const stagger = returning ? 1 - delay : delay;
+          return ease(formed * 1.45 - stagger * 0.45);
+        };
 
         // The ink inside each letter dries up as its outline starts to move.
-        NAME.forEach((_, letter) => {
-          const parts = strokes.filter(({ index }) => index === letter);
+        letterGroups.forEach(parts => {
           const progress = progressOf(parts[0].delay);
           const solid = 1 - ease(progress / 0.16);
           if (!solid) return;
@@ -314,7 +457,7 @@ export default function KaizenWordmark() {
           });
           context.globalAlpha = solid;
           context.fillStyle = paint(accent);
-          context.fill();
+          context.fill('evenodd');
           context.globalAlpha = 1;
         });
 
@@ -323,7 +466,7 @@ export default function KaizenWordmark() {
           strokes.forEach(({ points, bend, delay }) => {
             const progress = progressOf(delay);
             const arc = Math.sin(progress * Math.PI) * bend;
-            let last: number[] = null;
+            let last: number[] | null = null;
             let activeStyle = '';
             let activeWidth = -1;
             let hasOpenPath = false;
@@ -363,9 +506,9 @@ export default function KaizenWordmark() {
                     Math.sin(point.u * 13 + 1);
                 const rawWidth = isFirm
                   ? inked
-                    ? mix(OUTLINE * scale, LINE * press, progress)
-                    : mix(OUTLINE * scale, THIN, progress)
-                  : mix(OUTLINE * scale, THIN, progress);
+                    ? mix(OUTLINE * scale, LINE * scale * press, progress)
+                    : mix(OUTLINE * scale, THIN * scale, progress)
+                  : mix(OUTLINE * scale, THIN * scale, progress);
                 const nextWidth = Math.round(rawWidth * 20) / 20;
 
                 if (
@@ -416,7 +559,14 @@ export default function KaizenWordmark() {
           if (runner <= u || size < 0.05) return;
           const heat = clamp(1 - (runner - u) / TRAIL) * embers;
           context.strokeStyle = paint(blend(accent, glow, heat));
-          sketch(drawing, x, y, 2.3 * size, angle + (version - 1) * 0.12, 1);
+          sketch(
+            drawing,
+            x,
+            y,
+            2.15 * scale * size,
+            angle + (version - 1) * 0.12,
+            1 * scale,
+          );
         });
 
         // The labels are written while the sun runs around them.
@@ -431,26 +581,30 @@ export default function KaizenWordmark() {
           );
           context.translate(x, height / 2);
           context.rotate((version - 1) * 0.03);
-          sketch(word, -9.2, y, 1, 0, 1.4);
+          sketch(word, -9.2 * scale, y * scale, scale, 0, 1.35 * scale);
           context.restore();
         };
         write(dev, width * 0.21, -6, 0.08);
         write(ops, width * 0.79, -7.5, 0.58);
 
-        // The sun hops off the i, runs the lap, and hops back.
+        // The sun hops off the i, runs two exact rotations, and lands back cleanly.
         const hop = ease(formed);
         const [trackX, trackY] = at(firm[version], runner);
         const sunX = mix(DOT[0] * scale, trackX, hop);
         const sunY =
-          mix(DOT[1] * scale, trackY, hop) - Math.sin(hop * Math.PI) * 15;
-        const sunSize = mix(DOT_SIZE * scale, 4.1, hop);
-        const spin = hop * (runner * Math.PI * 4 + version * 0.12);
+          mix(DOT[1] * scale, trackY, hop) -
+          Math.sin(hop * Math.PI) * 12 * scale;
+        const sunSize = mix(DOT_SIZE * scale, 4.1 * scale, hop);
+        // runner = 1 completes 4π (2 full turns), so on return no reverse unwind is needed.
+        const spin = returning
+          ? hop * (version * 0.12)
+          : hop * (runner * Math.PI * 4 + version * 0.12);
         context.fillStyle = paint(glow);
         context.strokeStyle = paint(glow);
         context.beginPath();
         context.arc(sunX, sunY, sunSize, 0, Math.PI * 2);
         context.fill();
-        context.lineWidth = mix(scale, 1.4, hop);
+        context.lineWidth = mix(1 * scale, 1.35 * scale, hop);
         context.beginPath();
         for (let i = 0; i < RAYS; i++) {
           const long = i < RAYS_ABOVE ? 1 : hop;
@@ -476,31 +630,84 @@ export default function KaizenWordmark() {
       frame = requestAnimationFrame(draw);
     };
 
-    const schedule = (delay: number) => {
+    const scheduleInitial = (delay: number) => {
+      if (playedInitial || still.matches) return;
+      clearTimeout(timer);
       timer = window.setTimeout(() => {
-        // Do no work while the header is scrolled out of view.
-        if (visible) runLap();
-        else waiting = true;
+        if (visible && document.visibilityState === 'visible') runLap();
+        else waitingForVisible = true;
       }, delay);
     };
 
+    const triggerInteractive = () => {
+      if (running || still.matches) return;
+      if (performance.now() - lastFinishedAt < REPLAY_COOLDOWN) return;
+      clearTimeout(timer);
+      waitingForVisible = false;
+      runLap();
+    };
+
+    const triggerEl = rootEl.closest('a') || rootEl;
+    triggerEl.addEventListener('pointerenter', triggerInteractive);
+    triggerEl.addEventListener('focus', triggerInteractive);
+
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible && waiting) {
-        waiting = false;
-        schedule(600);
+      if (visible && waitingForVisible && !playedInitial) {
+        waitingForVisible = false;
+        scheduleInitial(500);
       }
     });
-    observer.observe(root.current);
+    observer.observe(rootEl);
 
-    schedule(OPENING);
+    const resizeObserver = new ResizeObserver(() => {
+      geometry = null;
+      if (running) resetVisual();
+    });
+    resizeObserver.observe(rootEl);
+
+    const themeObserver = new MutationObserver(() => {
+      palette = readPalette(rootEl);
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        clearTimeout(timer);
+        if (!playedInitial) waitingForVisible = true;
+        if (running) resetVisual();
+      } else if (waitingForVisible && visible && !playedInitial) {
+        waitingForVisible = false;
+        scheduleInitial(500);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const onMotionChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        clearTimeout(timer);
+        waitingForVisible = false;
+        resetVisual();
+      }
+    };
+    still.addEventListener('change', onMotionChange);
+
+    scheduleInitial(OPENING);
 
     return () => {
       stopped = true;
-      cancelAnimationFrame(frame);
       clearTimeout(timer);
+      resetVisual();
       observer.disconnect();
-      label.style.opacity = '';
+      resizeObserver.disconnect();
+      themeObserver.disconnect();
+      triggerEl.removeEventListener('pointerenter', triggerInteractive);
+      triggerEl.removeEventListener('focus', triggerInteractive);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      still.removeEventListener('change', onMotionChange);
     };
   }, []);
 
