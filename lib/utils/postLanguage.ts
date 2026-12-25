@@ -14,6 +14,12 @@ export function postLanguage({
 
 export const isArabic = (lang: string) => /^ar(?:-|$)/i.test(lang);
 
+/** Posts written in Arabic, or all the others. */
+export const postsIn = <Post extends { lang?: string; title?: string }>(
+  posts: Post[],
+  arabic: boolean,
+) => posts.filter(post => isArabic(postLanguage(post)) === arabic);
+
 export function normalizeSearch(text: string) {
   return (
     text

@@ -36,6 +36,25 @@ class MyDocument extends Document {
         className='scroll-smooth'
       >
         <Head>
+          {/* The page color, before any stylesheet loads. Matches --paper. */}
+          <style
+            dangerouslySetInnerHTML={{
+              __html: 'html{background:#fcfaf6}html.dark{background:#191816}',
+            }}
+          />
+          {/* Load the two main fonts early, so text does not change font. */}
+          {['literata-latin-opsz-normal', 'dm-sans-latin-variable'].map(
+            font => (
+              <link
+                key={font}
+                rel='preload'
+                as='font'
+                type='font/woff2'
+                href={`/static/fonts/paperback/${font}.woff2`}
+                crossOrigin='anonymous'
+              />
+            ),
+          )}
           <link
             rel='apple-touch-icon'
             sizes='180x180'

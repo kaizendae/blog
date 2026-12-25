@@ -65,7 +65,9 @@ export default function PostLayout({
       >
         <header className='reading-head'>
           <div className='reading-route'>
-            <Link href='/blog'>{arabic ? 'جميع المقالات' : 'All writing'}</Link>
+            <Link href={arabic ? '/blog?lang=ar' : '/blog'}>
+              {arabic ? 'جميع المقالات' : 'All writing'}
+            </Link>
             {alternateEdition && (
               <Link
                 className='edition-link'
@@ -149,7 +151,9 @@ export default function PostLayout({
             </div>
           ))}
           <div className='reading-actions'>
-            <Link href='/blog'>{arabic ? 'جميع المقالات' : 'All writing'}</Link>
+            <Link href={arabic ? '/blog?lang=ar' : '/blog'}>
+              {arabic ? 'جميع المقالات' : 'All writing'}
+            </Link>
             <Link href={repo + '/blob/master/data/blog/' + fileName}>
               {arabic ? 'المصدر على GitHub' : 'View source'}
             </Link>

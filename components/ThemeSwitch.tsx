@@ -7,7 +7,6 @@ export default function ThemeSwitch() {
   const { resolvedTheme, setTheme } = useTheme();
   useEffect(() => setMounted(true), []);
   const dark = mounted && resolvedTheme === 'dark';
-  const Icon = dark ? IoSunnyOutline : IoMoonOutline;
   return (
     <button
       type='button'
@@ -16,7 +15,9 @@ export default function ThemeSwitch() {
       aria-pressed={dark}
       onClick={() => setTheme(dark ? 'light' : 'dark')}
     >
-      <Icon size={19} aria-hidden='true' />
+      {/* CSS shows one of them, so the icon is right before React starts. */}
+      <IoMoonOutline className='theme-moon' aria-hidden='true' />
+      <IoSunnyOutline className='theme-sun' aria-hidden='true' />
     </button>
   );
 }

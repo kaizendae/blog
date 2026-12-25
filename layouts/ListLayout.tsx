@@ -5,8 +5,11 @@ import {
   isArabic,
   normalizeSearch,
   postLanguage,
+  postsIn,
 } from '@/lib/utils/postLanguage';
 import formatDate from '@/lib/utils/formatDate';
+import NextLink from 'next/link';
+import { useRouter } from 'next/router';
 import { ComponentProps, useState } from 'react';
 import { PostFrontMatter } from 'types/PostFrontMatter';
 
@@ -25,7 +28,25 @@ export default function ListLayout({
 }: Props) {
   const [searchValue, setSearchValue] = useState('');
   const query = normalizeSearch(searchValue);
-  const filteredBlogPosts = posts.filter(frontMatter => {
+
+  const { asPath, query: params } = useRouter();
+  const path = asPath.split(/[?#]/)[0].replace(/\/page\/\d+$/, '');
+  const english = postsIn(posts, false);
+  const arabicPosts = postsIn(posts, true);
+  const hasBoth = english.length > 0 && arabicPosts.length > 0;
+  const showArabic = hasBoth ? params.lang === 'ar' : !english.length;
+  const editions = [
+    { label: 'English', lang: 'en', href: path, posts: english },
+    {
+      label: 'الدارجة',
+      lang: 'ar-MA',
+      href: `${path}?lang=ar`,
+      posts: arabicPosts,
+    },
+  ];
+
+  // A search covers both languages.
+  const matches = posts.filter(frontMatter => {
     const searchContent = [
       frontMatter.title,
       frontMatter.summary,
@@ -34,11 +55,17 @@ export default function ListLayout({
     return normalizeSearch(searchContent).includes(query);
   });
 
-  // If initialDisplayPosts exist, display it if no searchValue is specified
-  const displayPosts =
-    initialDisplayPosts.length > 0 && !query
-      ? initialDisplayPosts
-      : filteredBlogPosts;
+  let displayPosts: PostFrontMatter[];
+  if (query) {
+    // List a translated post once, in the chosen language if it matches.
+    displayPosts = matches.filter(
+      post =>
+        isArabic(postLanguage(post)) === showArabic ||
+        !matches.some(({ slug }) => slug === post.alternateEdition?.slug),
+    );
+  } else if (showArabic) displayPosts = arabicPosts;
+  else
+    displayPosts = initialDisplayPosts.length ? initialDisplayPosts : english;
 
   return (
     <>
@@ -56,6 +83,19 @@ export default function ListLayout({
             />
             <Link href='/tags'>Browse tags</Link>
           </div>
+          {hasBoth && (
+            <nav className='edition-switch' aria-label='Article language'>
+              {editions.map(({ label, lang, href, posts }, i) => (
+                <NextLink key={lang} href={href} shallow scroll={false}>
+                  <a
+                    aria-current={showArabic === (i === 1) ? 'true' : undefined}
+                  >
+                    <span lang={lang}>{label}</span> <bdi>{posts.length}</bdi>
+                  </a>
+                </NextLink>
+              ))}
+            </nav>
+          )}
         </header>
         <p
           role='status'
@@ -69,7 +109,8 @@ export default function ListLayout({
         </p>
         <ul className='archive-rows'>
           {displayPosts.map(frontMatter => {
-            const { slug, date, title, summary, tags } = frontMatter;
+            const { slug, date, title, summary, tags, alternateEdition } =
+              frontMatter;
             const lang = postLanguage(frontMatter);
             const arabic = isArabic(lang);
             return (
@@ -84,11 +125,22 @@ export default function ListLayout({
                     </time>
                   </header>
                   {summary && <p className='archive-summary'>{summary}</p>}
-                  {tags.length > 0 && (
+                  {(tags.length > 0 || alternateEdition) && (
                     <div className='article-topics'>
                       {tags.map(tag => (
                         <Tag key={tag} text={tag} />
                       ))}
+                      {alternateEdition && (
+                        <Link
+                          className='edition-link'
+                          href={'/blog/' + alternateEdition.slug}
+                          hrefLang={alternateEdition.lang}
+                          lang={alternateEdition.lang}
+                          dir='auto'
+                        >
+                          {alternateEdition.label}
+                        </Link>
+                      )}
                     </div>
                   )}
                 </article>
@@ -96,7 +148,7 @@ export default function ListLayout({
             );
           })}
         </ul>
-        {pagination && pagination.totalPages > 1 && !query && (
+        {pagination && pagination.totalPages > 1 && !query && !showArabic && (
           <Pagination
             currentPage={pagination.currentPage}
             totalPages={pagination.totalPages}
