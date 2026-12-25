@@ -9,6 +9,7 @@ export type PostFrontMatter = {
   summary?: string;
   excerpt?: string;
   images?: string[];
+  socialImage?: string;
   authors?: string[];
   layout?: string;
   readingTime: any;

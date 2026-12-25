@@ -10,7 +10,7 @@ const siteMetadata = {
   siteRepo: '',
   siteLogo: '/static/favicons/android-chrome-96x96.png',
   image: '/static/avatar.png',
-  socialBanner: '/static/paperback-share.png',
+  socialBanner: '/static/social/home.png',
   email: 'abdelattie@gmail.com',
   github: 'https://github.com/kaizendae',
   twitter: 'https://twitter.com/kaizendae',

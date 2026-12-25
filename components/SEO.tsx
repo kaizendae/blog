@@ -47,6 +47,7 @@ const CommonSEO = ({
       ) : (
         <meta property='og:image' content={ogImage} key={ogImage} />
       )}
+      <meta property='og:image:alt' content={title} />
       <meta name='twitter:card' content='summary_large_image' />
       <meta
         name='twitter:site'
@@ -120,6 +121,7 @@ export const BlogSEO = ({
   lastmod,
   url,
   images = [],
+  socialImage,
   lang = 'en',
   alternateEdition,
   canonicalUrl,
@@ -130,7 +132,7 @@ export const BlogSEO = ({
     .map(path => path.trim())
     .filter(Boolean);
   const featuredImages = (
-    paths.length ? paths : [siteMetadata.socialBanner]
+    paths.length ? paths : [socialImage || siteMetadata.socialBanner]
   ).map(path => ({
     '@type': 'ImageObject',
     url: absoluteUrl(path),

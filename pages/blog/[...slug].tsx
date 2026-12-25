@@ -40,6 +40,10 @@ export const getStaticProps: GetStaticProps<{
   const prev: { slug: string; title: string } = allPosts[postIndex + 1] || null;
   const next: { slug: string; title: string } = allPosts[postIndex - 1] || null;
   const post = await getFileBySlug<PostFrontMatter>('blog', slug);
+  // Drawn by `npm run social-cards`. Without one, the site card is used.
+  const socialImage = `/static/social/${slug}.png`;
+  if (fs.existsSync(`./public${socialImage}`))
+    post.frontMatter.socialImage = socialImage;
   // @ts-ignore
   const authorList = post.frontMatter.authors || ['default'];
   const authorPromise = authorList.map(async author => {

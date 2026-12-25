@@ -10,6 +10,7 @@
     "dev": "next dev",
     "build": "next build && node ./scripts/generate-sitemap",
     "serve": "next start",
+    "social-cards": "node ./scripts/social-cards.js",
     "analyze": "cross-env ANALYZE=true next build",
     "lint": "prettier --write .",
     "prepare": "husky install",
