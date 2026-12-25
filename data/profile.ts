@@ -44,7 +44,7 @@ export const careerStart = '2021-07-01';
 export const experience = [
   {
     company: 'Thmanyah',
-    role: 'Senior DevOps Engineer',
+    role: 'Senior Platform & Reliability Engineer',
     period: '2025 – present',
   },
   { company: 'Elham', role: 'DevOps Lead', period: '2024 – 2025' },

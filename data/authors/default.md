@@ -2,7 +2,7 @@
 name: Abdelati El Asri
 shortname: Abdelati
 avatar: /static/avatar.png
-occupation: Senior DevOps Engineer at Thmanyah
+occupation: Senior Platform & Reliability Engineer at Thmanyah
 company: Thmanyah
 resume: /static/resume.pdf
 email: abdelattie@gmail.com

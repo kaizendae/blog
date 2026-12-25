@@ -44,8 +44,8 @@ const sun = (x, y, size, count) => {
   }).join('');
   return `<circle cx="${x}" cy="${y}" r="${size}" fill="#c07a12"/>
     <path d="${rays}" stroke="#c07a12" stroke-width="${
-    size * 0.45
-  }" stroke-linecap="round"/>`;
+      size * 0.45
+    }" stroke-linecap="round"/>`;
 };
 const wordmark = `<svg class="wordmark" viewBox="0 0 126 27" fill="#5e6420">${letters}${sun(
   dotX,
@@ -87,7 +87,7 @@ const styles = `
   .post .loop{width:210px;margin-bottom:-12px}
   .home .main{display:flex;align-items:center;justify-content:space-between;gap:48px}
   .home h1{font-size:82px;line-height:1.1;white-space:nowrap}
-  .home h2{margin-top:18px;font-size:36px;font-weight:500;color:#615b53}
+  .home h2{margin-top:18px;font-size:31px;font-weight:500;color:#615b53}
   .home .loop{width:370px}
   .home .foot p{font-size:27px}
 `;
@@ -103,7 +103,7 @@ const home = page(
   'home',
   `${wordmark}
   <div class="main">
-    <div><h1>Abdelati El Asri</h1><h2>Senior DevOps Engineer</h2></div>
+    <div><h1>Abdelati El Asri</h1><h2>Senior Platform &amp; Reliability Engineer</h2></div>
     ${loop}
   </div>
   <div class="foot"><p>CNCF Kubestronaut · AWS Certified Solutions Architect</p><p>kaizendae.com</p></div>`,

@@ -3,7 +3,7 @@ const siteMetadata = {
   author: 'Abdelati El Asri',
   headerTitle: 'Abdelati El Asri',
   description:
-    'The personal site of Abdelati El Asri, a senior DevOps engineer based in Rabat, Morocco.',
+    'The personal site of Abdelati El Asri, a Senior Platform & Reliability Engineer based in Rabat, Morocco.',
   language: 'en-us',
   theme: 'system', // system, dark or light
   siteUrl: 'https://www.kaizendae.com',

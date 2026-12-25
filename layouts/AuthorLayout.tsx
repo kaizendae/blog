@@ -24,17 +24,17 @@ export default function AuthorLayout({
   return (
     <>
       <PageSEO
-        title={name + ', Senior DevOps Engineer'}
-        description={`${name} is a senior DevOps engineer in Rabat, Morocco, working with Kubernetes, AWS, Terraform and GitOps.`}
+        title={name + ', Senior Platform & Reliability Engineer'}
+        description={`${name} is a Senior Platform & Reliability Engineer in Rabat, Morocco, working with Kubernetes, AWS, Terraform and GitOps.`}
       />
       <div className='notebook'>
         <section className='author-note'>
           <h1>{name}</h1>
           <p>
-            I’m a senior DevOps engineer based in Rabat, working at Thmanyah,
-            one of the Arab world’s largest media platforms. I build Kubernetes
-            and AWS platforms that hold up under traffic spikes, recover fast,
-            and don’t waste money.
+            I’m a Senior Platform &amp; Reliability Engineer based in Rabat,
+            working at Thmanyah, one of the Arab world’s largest media
+            platforms. I build Kubernetes and AWS platforms that hold up under
+            traffic spikes, recover fast, and don’t waste money.
           </p>
           <p className='credentials'>
             CNCF Kubestronaut · AWS Certified Solutions Architect
@@ -101,8 +101,8 @@ export default function AuthorLayout({
         <section className='home-section' aria-labelledby='writing-title'>
           <h2 id='writing-title'>Recent writing</h2>
           <p className='section-note'>
-            Notes on Kubernetes and DevOps, and personal essays on books and
-            simple living. Some are also in Darija.
+            Notes on Kubernetes, platform engineering and reliability, and
+            personal essays on books and simple living. Some are also in Darija.
           </p>
           <ul className='entry-list'>
             {recentPosts.map(({ slug, title, date, lang }) => (
