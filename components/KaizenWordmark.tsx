@@ -324,6 +324,16 @@ export default function KaizenWordmark() {
             const progress = progressOf(delay);
             const arc = Math.sin(progress * Math.PI) * bend;
             let last: number[] = null;
+            let activeStyle = '';
+            let activeWidth = -1;
+            let hasOpenPath = false;
+
+            const flush = () => {
+              if (!hasOpenPath) return;
+              context.stroke();
+              hasOpenPath = false;
+            };
+
             points.forEach(point => {
               const [loopX, loopY] = at(line, point.u);
               const shift = isFirm ? 0 : scale;
@@ -339,7 +349,7 @@ export default function KaizenWordmark() {
                 const drawn = isFirm
                   ? accent
                   : blend(looseName, looseInk, progress);
-                context.strokeStyle = paint(
+                const nextStyle = paint(
                   inked
                     ? blend(drawn, glow, near)
                     : blend(drawn, pencil, progress),
@@ -351,18 +361,32 @@ export default function KaizenWordmark() {
                     progress *
                     Math.sin(point.u * 31) *
                     Math.sin(point.u * 13 + 1);
-                context.lineWidth = isFirm
+                const rawWidth = isFirm
                   ? inked
                     ? mix(OUTLINE * scale, LINE * press, progress)
                     : mix(OUTLINE * scale, THIN, progress)
                   : mix(OUTLINE * scale, THIN, progress);
-                context.beginPath();
-                context.moveTo(last[0], last[1]);
+                const nextWidth = Math.round(rawWidth * 20) / 20;
+
+                if (
+                  !hasOpenPath ||
+                  nextStyle !== activeStyle ||
+                  nextWidth !== activeWidth
+                ) {
+                  flush();
+                  activeStyle = nextStyle;
+                  activeWidth = nextWidth;
+                  context.strokeStyle = activeStyle;
+                  context.lineWidth = activeWidth;
+                  context.beginPath();
+                  context.moveTo(last[0], last[1]);
+                  hasOpenPath = true;
+                }
                 context.lineTo(spot[0], spot[1]);
-                context.stroke();
               }
               last = spot;
             });
+            flush();
           });
         };
         drawLines(loose[version], false);

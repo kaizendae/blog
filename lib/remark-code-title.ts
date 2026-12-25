@@ -29,7 +29,7 @@ export default function remarkCodeTitles() {
             { type: 'mdxJsxAttribute', name: 'className', value: className },
           ],
           children: [{ type: 'text', value: title }],
-          data: { _xdmExplicitJsx: true },
+          data: { _mdxExplicitJsx: true },
         };
 
         parent.children.splice(index, 0, titleNode);

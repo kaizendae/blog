@@ -1,9 +1,9 @@
-/* eslint-disable jsx-a11y/anchor-has-content */
 import Link from 'next/link';
 import { AnchorHTMLAttributes, DetailedHTMLProps } from 'react';
 
 const CustomLink = ({
   href,
+  children,
   ...rest
 }: DetailedHTMLProps<
   AnchorHTMLAttributes<HTMLAnchorElement>,
@@ -14,17 +14,25 @@ const CustomLink = ({
 
   if (isInternalLink) {
     return (
-      <Link href={href}>
-        <a {...rest} />
+      <Link href={href} {...rest}>
+        {children}
       </Link>
     );
   }
 
   if (isAnchorLink) {
-    return <a href={href} {...rest} />;
+    return (
+      <a href={href} {...rest}>
+        {children}
+      </a>
+    );
   }
 
-  return <a target='_blank' rel='noopener noreferrer' href={href} {...rest} />;
+  return (
+    <a target='_blank' rel='noopener noreferrer' href={href} {...rest}>
+      {children}
+    </a>
+  );
 };
 
 export default CustomLink;

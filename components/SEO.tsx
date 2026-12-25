@@ -1,10 +1,13 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import siteMetadata from '@/data/siteMetadata';
+import { isArabic } from '@/lib/utils/postLanguage';
 import { AuthorFrontMatter } from 'types/AuthorFrontMatter';
 import { PostFrontMatter } from 'types/PostFrontMatter';
 
 const absoluteUrl = (path: string) => new URL(path, siteMetadata.siteUrl).href;
+
+const isSocialCard = (url: string) => url.includes('/static/social/');
 
 interface CommonSEOProps {
   title: string;
@@ -18,6 +21,7 @@ interface CommonSEOProps {
       }[];
   twImage: string;
   canonicalUrl?: string;
+  locale?: string;
 }
 
 const CommonSEO = ({
@@ -27,9 +31,15 @@ const CommonSEO = ({
   ogImage,
   twImage,
   canonicalUrl,
+  locale = 'en_US',
 }: CommonSEOProps) => {
   const { asPath } = useRouter();
   const pageUrl = absoluteUrl(asPath.split(/[?#]/, 1)[0]);
+  const primaryImage = Array.isArray(ogImage) ? ogImage[0]?.url : ogImage;
+  const hasSocialDimensions = Boolean(
+    primaryImage && isSocialCard(primaryImage),
+  );
+
   return (
     <Head>
       <title>{title}</title>
@@ -37,6 +47,7 @@ const CommonSEO = ({
       <meta name='description' content={description} />
       <meta property='og:url' content={pageUrl} />
       <meta property='og:type' content={ogType} />
+      <meta property='og:locale' content={locale} />
       <meta property='og:site_name' content={siteMetadata.title} />
       <meta property='og:description' content={description} />
       <meta property='og:title' content={title} />
@@ -47,6 +58,8 @@ const CommonSEO = ({
       ) : (
         <meta property='og:image' content={ogImage} key={ogImage} />
       )}
+      {hasSocialDimensions && <meta property='og:image:width' content='1200' />}
+      {hasSocialDimensions && <meta property='og:image:height' content='630' />}
       <meta property='og:image:alt' content={title} />
       <meta name='twitter:card' content='summary_large_image' />
       <meta
@@ -68,9 +81,15 @@ interface PageSEOProps {
   title: string;
   description: string;
   imageUrl?: string;
+  canonicalUrl?: string;
 }
 
-export const PageSEO = ({ title, description, imageUrl }: PageSEOProps) => {
+export const PageSEO = ({
+  title,
+  description,
+  imageUrl,
+  canonicalUrl,
+}: PageSEOProps) => {
   const image = absoluteUrl(imageUrl?.trim() || siteMetadata.socialBanner);
 
   return (
@@ -80,6 +99,7 @@ export const PageSEO = ({ title, description, imageUrl }: PageSEOProps) => {
       ogType='website'
       ogImage={image}
       twImage={image}
+      canonicalUrl={canonicalUrl}
     />
   );
 };
@@ -126,8 +146,9 @@ export const BlogSEO = ({
   alternateEdition,
   canonicalUrl,
 }: BlogSeoProps) => {
-  const publishedAt = new Date(date).toISOString();
-  const modifiedAt = new Date(lastmod || date).toISOString();
+  const publishedAt = date ? new Date(date).toISOString() : undefined;
+  const modifiedAt =
+    lastmod || date ? new Date(lastmod || date).toISOString() : undefined;
   const paths = (typeof images === 'string' ? [images] : images)
     .map(path => path.trim())
     .filter(Boolean);
@@ -163,8 +184,8 @@ export const BlogSEO = ({
     headline: title,
     inLanguage: lang,
     image: featuredImages,
-    datePublished: publishedAt,
-    dateModified: modifiedAt,
+    ...(publishedAt ? { datePublished: publishedAt } : {}),
+    ...(modifiedAt ? { dateModified: modifiedAt } : {}),
     author: authorList,
     publisher: {
       '@type': 'Organization',
@@ -178,6 +199,7 @@ export const BlogSEO = ({
   };
 
   const twImageUrl = featuredImages[0].url;
+  const locale = isArabic(lang) ? 'ar_MA' : 'en_US';
 
   return (
     <>
@@ -188,6 +210,7 @@ export const BlogSEO = ({
         ogImage={featuredImages}
         twImage={twImageUrl}
         canonicalUrl={canonicalUrl}
+        locale={locale}
       />
       <Head>
         {alternateEdition && (
@@ -200,10 +223,10 @@ export const BlogSEO = ({
             href={absoluteUrl('/blog/' + alternateEdition.slug)}
           />
         )}
-        {date && (
+        {publishedAt && (
           <meta property='article:published_time' content={publishedAt} />
         )}
-        {lastmod && (
+        {lastmod && modifiedAt && (
           <meta property='article:modified_time' content={modifiedAt} />
         )}
         <script

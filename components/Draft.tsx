@@ -1,15 +1,15 @@
-import React from 'react';
-import PageTitle from './PageTitle';
+import Link from '@/components/Link';
 
-export default function Draft(): React.ReactElement {
+export default function Draft() {
   return (
-    <div className='mt-24 text-center'>
-      <PageTitle>
-        Under Construction{' '}
-        <span role='img' aria-label='roadwork sign'>
-          🚧
-        </span>
-      </PageTitle>
-    </div>
+    <section className='notebook error-page'>
+      <h1>Under construction</h1>
+      <p>This draft isn’t published yet. Check back soon.</p>
+      <p className='error-actions'>
+        <Link className='archive-link' href='/blog'>
+          All writing
+        </Link>
+      </p>
+    </section>
   );
 }

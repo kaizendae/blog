@@ -1,31 +1,6 @@
-import { CssBaseline } from '@geist-ui/core';
-import Document, {
-  DocumentContext,
-  DocumentInitialProps,
-  Head,
-  Html,
-  Main,
-  NextScript,
-} from 'next/document';
+import Document, { Head, Html, Main, NextScript } from 'next/document';
 
 class MyDocument extends Document {
-  static async getInitialProps(
-    ctx: DocumentContext,
-  ): Promise<DocumentInitialProps> {
-    const initialProps = await Document.getInitialProps(ctx);
-    const styles = CssBaseline.flush();
-
-    return {
-      ...initialProps,
-      styles: (
-        <>
-          {initialProps.styles}
-          {styles}
-        </>
-      ),
-    };
-  }
-
   render() {
     return (
       <Html
@@ -80,7 +55,16 @@ class MyDocument extends Document {
           />
           <link rel='manifest' href='/static/favicons/site.webmanifest' />
           <meta name='msapplication-TileColor' content='#191816' />
-          <meta name='theme-color' content='#191816' />
+          <meta
+            name='theme-color'
+            media='(prefers-color-scheme: light)'
+            content='#fcfaf6'
+          />
+          <meta
+            name='theme-color'
+            media='(prefers-color-scheme: dark)'
+            content='#191816'
+          />
           <link rel='alternate' type='application/rss+xml' href='/feed.xml' />
         </Head>
         <body className='antialiased'>

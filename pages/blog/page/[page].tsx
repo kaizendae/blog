@@ -59,6 +59,7 @@ export default function PostPage({
       <PageSEO
         title={`Writing · Page ${pagination.currentPage} · ${siteMetadata.author}`}
         description={siteMetadata.description}
+        canonicalUrl={pagination.currentPage === 1 ? '/blog' : undefined}
       />
       <ListLayout
         posts={posts}

@@ -1,4 +1,6 @@
+import fs from 'fs';
 import { getAllFilesFrontMatter } from '@/lib/mdx';
+import generateRss from '@/lib/generate-rss';
 import siteMetadata from '@/data/siteMetadata';
 import ListLayout from '@/layouts/ListLayout';
 import { PageSEO } from '@/components/SEO';
@@ -14,6 +16,12 @@ export const getStaticProps: GetStaticProps<{
   pagination: ComponentProps<typeof ListLayout>['pagination'];
 }> = async () => {
   const posts = await getAllFilesFrontMatter('blog');
+
+  if (posts.length > 0) {
+    const rss = generateRss(posts);
+    fs.writeFileSync('./public/feed.xml', rss);
+  }
+
   // Pages count English posts only. The Arabic list is short and has no pages.
   const englishPosts = postsIn(posts, false);
   const initialDisplayPosts = englishPosts.slice(0, POSTS_PER_PAGE);
@@ -41,8 +49,9 @@ export default function Blog({
         initialDisplayPosts={initialDisplayPosts}
         pagination={pagination}
         title='Writing'
-      />
-      {siteMetadata.newsletter?.provider && <NewsletterForm />}
+      >
+        {siteMetadata.newsletter?.provider && <NewsletterForm />}
+      </ListLayout>
     </>
   );
 }

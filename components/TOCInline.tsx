@@ -1,4 +1,3 @@
-import { Collapse } from '@geist-ui/core';
 import { Toc } from 'types/Toc';
 
 interface TOCInlineProps {
@@ -15,17 +14,6 @@ interface TOCInlineProps {
  * Generates an inline table of contents
  * Exclude titles matching this string (new RegExp('^(' + string + ')$', 'i')).
  * If an array is passed the array gets joined with a pipe (new RegExp('^(' + array.join('|') + ')$', 'i')).
- *
- * @param {TOCInlineProps} {
- *   toc,
- *   label = 'Table of Contents',
- *   indentDepth = 3,
- *   fromHeading = 1,
- *   toHeading = 6,
- *   asDisclosure = false,
- *   exclude = '',
- * }
- *
  */
 const TOCInline = ({
   toc,
@@ -52,7 +40,7 @@ const TOCInline = ({
       {filteredToc.map(heading => (
         <li
           key={heading.value}
-          className={`${heading.depth >= indentDepth && 'ml-6'}`}
+          className={heading.depth >= indentDepth ? 'ml-6' : undefined}
         >
           <a className='!no-underline' href={heading.url}>
             {heading.value}
@@ -62,16 +50,15 @@ const TOCInline = ({
     </ul>
   );
 
-  const title: any = <span className='font-bold dark:text-white'>{label}</span>;
-
-  const renderTOC = toc.length >= 1;
+  const renderTOC = filteredToc.length >= 1;
 
   return (
     <>
       {asDisclosure && renderTOC ? (
-        <Collapse className='!border-0 !pt-0' title={title}>
-          <div className='ml-4 !-mt-4'>{tocList}</div>
-        </Collapse>
+        <details>
+          <summary className='font-bold dark:text-white'>{label}</summary>
+          <div className='ml-4'>{tocList}</div>
+        </details>
       ) : (
         tocList
       )}

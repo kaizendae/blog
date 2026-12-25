@@ -4,3 +4,4 @@ node_modules/
 **/coverage/
 **/build/
 **/.webpack/
+next-env.d.ts

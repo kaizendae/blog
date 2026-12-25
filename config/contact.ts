@@ -9,14 +9,12 @@ export enum ContactType {
 export interface Contact {
   twitter: string;
   site: string;
-  calendly?: string;
   links: Record<ContactType, string>;
 }
 
 export const contact: Contact = {
   twitter: '@kaizendae',
-  site: 'karanpratapsingh.com',
-  // calendly: 'https://calendly.com/karanpratapsingh',
+  site: 'kaizendae.com',
   links: {
     github: 'https://github.com/kaizendae',
     linkedin: 'https://linkedin.com/in/elasri-abdelati',

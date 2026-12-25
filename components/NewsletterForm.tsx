@@ -56,6 +56,7 @@ const NewsletterForm = ({ title = 'Get new posts by email' }) => {
             placeholder={subscribed ? 'Subscribed' : 'you@example.com'}
             required
             type='email'
+            aria-invalid={state === 'error' || undefined}
             readOnly={state === 'pending'}
             disabled={subscribed}
           />
@@ -64,7 +65,9 @@ const NewsletterForm = ({ title = 'Get new posts by email' }) => {
           {subscribed ? 'Subscribed' : 'Subscribe'}
         </button>
       </form>
-      <p role='status'>{messages[state]}</p>
+      <p role='status' className='newsletter-status' data-state={state}>
+        {messages[state]}
+      </p>
     </div>
   );
 };

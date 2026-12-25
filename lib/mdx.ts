@@ -9,7 +9,6 @@ import { PostFrontMatter } from 'types/PostFrontMatter';
 import { Toc } from 'types/Toc';
 import getAllFilesRecursively from './utils/files';
 // Remark packages
-import remarkFootnotes from 'remark-footnotes';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import remarkCodeTitles from './remark-code-title';
@@ -26,7 +25,7 @@ import rehypeSlug from 'rehype-slug';
 
 const root = process.cwd();
 
-export function getFiles(type: 'blog' | 'authors' | 'courses') {
+export function getFiles(type: 'blog' | 'authors') {
   const prefixPaths = path.join(root, 'data', type);
   const files = getAllFilesRecursively(prefixPaths);
   // Only want to return blog/path and ignore root, replace is needed to work on Windows
@@ -46,7 +45,7 @@ export function dateSortDesc(a: string, b: string) {
 }
 
 export async function getFileBySlug<T>(
-  type: 'authors' | 'blog' | 'courses',
+  type: 'authors' | 'blog',
   slug: string | string[],
 ) {
   const mdxPath = path.join(root, 'data', type, `${slug}.mdx`);
@@ -54,24 +53,6 @@ export async function getFileBySlug<T>(
   const source = fs.existsSync(mdxPath)
     ? fs.readFileSync(mdxPath, 'utf8')
     : fs.readFileSync(mdPath, 'utf8');
-
-  // https://github.com/kentcdodds/mdx-bundler#nextjs-esbuild-enoent
-  if (process.platform === 'win32') {
-    process.env.ESBUILD_BINARY_PATH = path.join(
-      root,
-      'node_modules',
-      'esbuild',
-      'esbuild.exe',
-    );
-  } else {
-    process.env.ESBUILD_BINARY_PATH = path.join(
-      root,
-      'node_modules',
-      'esbuild',
-      'bin',
-      'esbuild',
-    );
-  }
 
   const toc: Toc = [];
 
@@ -81,7 +62,7 @@ export async function getFileBySlug<T>(
     source,
     // mdx imports can be automatically source from the components directory
     cwd: path.join(root, 'components'),
-    xdmOptions(options, frontmatter) {
+    mdxOptions(options) {
       // this is the recommended way to add custom remark/rehype plugins:
       // The syntax might look weird, but it protects you in case we add/remove
       // plugins in the future.
@@ -91,7 +72,6 @@ export async function getFileBySlug<T>(
         [remarkTocHeadings, { exportRef: toc }],
         remarkGfm,
         remarkCodeTitles,
-        [remarkFootnotes, { inlineNotes: true }],
         remarkMath,
         remarkImgToJsx,
       ];
@@ -119,7 +99,7 @@ export async function getFileBySlug<T>(
     mdxSource: code,
     toc,
     frontMatter: {
-      readingTime: readingTime(code),
+      readingTime: readingTime(matter(source).content),
       slug: slug || null,
       fileName: fs.existsSync(mdxPath) ? `${slug}.mdx` : `${slug}.md`,
       ...frontmatter,
@@ -129,7 +109,7 @@ export async function getFileBySlug<T>(
   };
 }
 
-export async function getAllFilesFrontMatter(folder: 'blog' | 'courses') {
+export async function getAllFilesFrontMatter(folder: 'blog') {
   const prefixPaths = path.join(root, 'data', folder);
 
   const files = getAllFilesRecursively(prefixPaths);

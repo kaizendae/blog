@@ -52,13 +52,14 @@ export default function Tag({
   posts,
   tag,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
+  const label = tagLabel(tag);
   return (
     <>
       <TagSEO
-        title={`${tag} - ${siteMetadata.title}`}
-        description={`${tag} tags - ${siteMetadata.author}`}
+        title={`${label} - ${siteMetadata.title}`}
+        description={`Articles tagged “${label}” by ${siteMetadata.author}`}
       />
-      <ListLayout key={tag} posts={posts} title={tagLabel(tag)} />
+      <ListLayout key={tag} posts={posts} title={label} />
     </>
   );
 }

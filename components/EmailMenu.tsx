@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { IoChevronDown, IoCopyOutline, IoMailOutline } from 'react-icons/io5';
-import { SiGmail, SiMicrosoftoutlook, SiYahoo } from 'react-icons/si';
+import {
+  IoChevronDown,
+  IoCopyOutline,
+  IoLogoYahoo,
+  IoMailOutline,
+} from 'react-icons/io5';
+import { PiMicrosoftOutlookLogoFill } from 'react-icons/pi';
+import { SiGmail } from 'react-icons/si';
 
 const webmail = [
   {
@@ -10,17 +16,17 @@ const webmail = [
   },
   {
     label: 'Outlook for work',
-    Icon: SiMicrosoftoutlook,
+    Icon: PiMicrosoftOutlookLogoFill,
     compose: 'https://outlook.office.com/mail/deeplink/compose?to=',
   },
   {
     label: 'Outlook.com',
-    Icon: SiMicrosoftoutlook,
+    Icon: PiMicrosoftOutlookLogoFill,
     compose: 'https://outlook.live.com/mail/0/deeplink/compose?to=',
   },
   {
     label: 'Yahoo Mail',
-    Icon: SiYahoo,
+    Icon: IoLogoYahoo,
     compose: 'https://compose.mail.yahoo.com/?to=',
   },
 ];
@@ -96,8 +102,8 @@ export default function EmailMenu({ email }: { email: string }) {
               {copy === 'copied'
                 ? 'Address copied'
                 : copy === 'failed'
-                ? email
-                : 'Copy address'}
+                  ? email
+                  : 'Copy address'}
             </span>
           </button>
         </li>

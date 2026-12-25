@@ -7,7 +7,7 @@ const siteMetadata = {
   language: 'en-us',
   theme: 'system', // system, dark or light
   siteUrl: 'https://www.kaizendae.com',
-  siteRepo: '',
+  siteRepo: 'https://github.com/kaizendae/blog',
   siteLogo: '/static/favicons/android-chrome-96x96.png',
   image: '/static/avatar.png',
   socialBanner: '/static/social/home.png',

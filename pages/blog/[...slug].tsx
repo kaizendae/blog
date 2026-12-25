@@ -1,6 +1,5 @@
 import Draft from '@/components/Draft';
 import { MDXLayoutRenderer } from '@/components/MDXComponents';
-import generateRss from '@/lib/generate-rss';
 import {
   formatSlug,
   getAllFilesFrontMatter,
@@ -59,12 +58,6 @@ export const getStaticProps: GetStaticProps<{
     return authorResults.frontMatter;
   });
   const authorDetails = await Promise.all(authorPromise);
-
-  // rss
-  if (allPosts.length > 0) {
-    const rss = generateRss(allPosts);
-    fs.writeFileSync('./public/feed.xml', rss);
-  }
 
   return {
     props: {

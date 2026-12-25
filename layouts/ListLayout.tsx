@@ -10,7 +10,7 @@ import {
 import formatDate from '@/lib/utils/formatDate';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
-import { ComponentProps, useState } from 'react';
+import { ComponentProps, ReactNode, useState } from 'react';
 import { PostFrontMatter } from 'types/PostFrontMatter';
 
 interface Props {
@@ -18,6 +18,7 @@ interface Props {
   title: string;
   initialDisplayPosts?: PostFrontMatter[];
   pagination?: ComponentProps<typeof Pagination>;
+  children?: ReactNode;
 }
 
 export default function ListLayout({
@@ -25,6 +26,7 @@ export default function ListLayout({
   title,
   initialDisplayPosts = [],
   pagination,
+  children,
 }: Props) {
   const [searchValue, setSearchValue] = useState('');
   const query = normalizeSearch(searchValue);
@@ -86,12 +88,14 @@ export default function ListLayout({
           {hasBoth && (
             <nav className='edition-switch' aria-label='Article language'>
               {editions.map(({ label, lang, href, posts }, i) => (
-                <NextLink key={lang} href={href} shallow scroll={false}>
-                  <a
-                    aria-current={showArabic === (i === 1) ? 'true' : undefined}
-                  >
-                    <span lang={lang}>{label}</span> <bdi>{posts.length}</bdi>
-                  </a>
+                <NextLink
+                  key={lang}
+                  href={href}
+                  shallow
+                  scroll={false}
+                  aria-current={showArabic === (i === 1) ? 'true' : undefined}
+                >
+                  <span lang={lang}>{label}</span> <bdi>{posts.length}</bdi>
                 </NextLink>
               ))}
             </nav>
@@ -154,6 +158,7 @@ export default function ListLayout({
             totalPages={pagination.totalPages}
           />
         )}
+        {children}
       </div>
     </>
   );

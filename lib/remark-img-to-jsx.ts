@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import sizeOf from 'image-size';
+import { imageSize } from 'image-size';
 import type { Image, Root } from 'mdast';
 import type { MdxJsxTextElement } from 'mdast-util-mdx-jsx';
 import { visit } from 'unist-util-visit';
@@ -15,7 +15,7 @@ export default function remarkImgToJsx() {
       if (!file.startsWith(publicDir + path.sep) || !fs.existsSync(file))
         return;
 
-      const { width, height } = sizeOf(file);
+      const { width, height } = imageSize(fs.readFileSync(file));
       if (!width || !height) return;
 
       const props = {
