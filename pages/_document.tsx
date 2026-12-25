@@ -38,7 +38,7 @@ class MyDocument extends Document {
         <Head>
           <link
             rel='apple-touch-icon'
-            sizes='76x76'
+            sizes='180x180'
             href='/static/favicons/apple-touch-icon.png'
           />
           <link
@@ -53,9 +53,15 @@ class MyDocument extends Document {
             sizes='16x16'
             href='/static/favicons/favicon-16x16.png'
           />
+          <link
+            rel='icon'
+            type='image/svg+xml'
+            sizes='any'
+            href='/static/favicons/favicon.svg'
+          />
           <link rel='manifest' href='/static/favicons/site.webmanifest' />
-          <meta name='msapplication-TileColor' content='#000000' />
-          <meta name='theme-color' content='#000000' />
+          <meta name='msapplication-TileColor' content='#191816' />
+          <meta name='theme-color' content='#191816' />
           <link rel='alternate' type='application/rss+xml' href='/feed.xml' />
         </Head>
         <body className='antialiased'>

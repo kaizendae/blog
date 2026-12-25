@@ -106,6 +106,9 @@ export default function AuthorLayout({
                   <time dateTime={date} lang='en' dir='ltr'>
                     {formatDate(date)}
                   </time>
+                  <svg viewBox='0 0 12 10' aria-hidden='true'>
+                    <path d='M1 5h10M7.2 1.2 11 5 7.2 8.8' />
+                  </svg>
                 </Link>
               </li>
             ))}

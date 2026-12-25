@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!-- Source of public/static/resume.pdf. To rebuild it, open this file in Chrome and print to PDF. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Abdelati El Asri - Senior DevOps Engineer</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 13mm 15.5mm 11mm;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font: 9.9pt/1.4 Arial, sans-serif;
+        color: #1a1a1a;
+      }
+      h1 {
+        font: 400 27pt/1.1 Georgia, serif;
+      }
+      .role {
+        font-size: 13.5pt;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 1.5pt;
+      }
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: 10pt;
+        margin: 9.5pt 0 5pt;
+        font-size: 9pt;
+        letter-spacing: 0.3pt;
+        text-transform: uppercase;
+        color: #555;
+        break-after: avoid;
+      }
+      h2::after {
+        content: '';
+        flex: 1;
+        border-top: 0.75pt solid #ccc;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+      }
+      .row > :last-child {
+        color: #555;
+      }
+      h3 {
+        font-size: 11pt;
+        line-height: 1.4;
+      }
+      h3 i,
+      .row i {
+        margin: 0 6pt;
+        font-style: normal;
+        font-weight: 400;
+      }
+      ul {
+        margin: 1pt 0 6pt;
+        padding-left: 13pt;
+      }
+      li {
+        margin-bottom: 1.5pt;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Abdelati El Asri</h1>
+    <p class="role">Senior DevOps Engineer</p>
+    <p>
+      Rabat, Morocco ·
+      <a href="mailto:abdelattie@gmail.com">abdelattie@gmail.com</a> ·
+      <a href="https://www.kaizendae.com">kaizendae.com</a>
+    </p>
+    <p>
+      <a href="https://www.linkedin.com/in/elasri-abdelati/"
+        >linkedin.com/in/elasri-abdelati</a
+      >
+      · <a href="https://github.com/kaizendae">github.com/kaizendae</a>
+    </p>
+
+    <h2>Experience</h2>
+    <div class="row">
+      <h3>Thmanyah <i>/</i> Senior DevOps Engineer</h3>
+      <span>Oct 2025 - Present</span>
+    </div>
+    <ul>
+      <li>
+        Moved Kubernetes workloads to nodes provisioned by Karpenter and spread
+        load and cluster DNS across three availability zones. New nodes are
+        ready in about 32 seconds.
+      </li>
+      <li>
+        Tuned core services and cluster capacity to handle 4x traffic peaks.
+        Manage AWS infrastructure for media services with Terraform.
+      </li>
+      <li>
+        Work on disaster recovery: automated cross-region backups and recovery
+        checks for databases and critical workloads, and enabled S3 versioning
+        so teams can recover earlier versions of objects.
+      </li>
+      <li>Optimized the podcast platform to save $40k a year.</li>
+      <li>
+        Set deployment standards with product teams and added pre-merge checks
+        across 14+ repositories to catch broken configs early.
+      </li>
+      <li>
+        Build AI agent skills and workflows that help teams adopt the standards
+        and spot problems early.
+      </li>
+    </ul>
+    <div class="row">
+      <h3>Elham <i>/</i> DevOps Lead</h3>
+      <span>Apr 2024 - Sep 2025</span>
+    </div>
+    <ul>
+      <li>
+        Led infrastructure for a learning platform with 500+ tenants. Helped the
+        backend team remove bottlenecks so the platform could handle 200,000
+        concurrent users.
+      </li>
+      <li>Cut cloud spend by 60% by matching compute capacity to demand.</li>
+      <li>
+        Standardized Kubernetes deployments across clusters with Flux and
+        GitOps.
+      </li>
+    </ul>
+    <div class="row">
+      <h3>Elham <i>/</i> DevOps &amp; Site Reliability Engineer</h3>
+      <span>Apr 2022 - Apr 2024</span>
+    </div>
+    <ul>
+      <li>
+        Automated Kubernetes releases with GitHub Actions. Set up Prometheus
+        metrics, Grafana dashboards and Loki logs to diagnose service issues.
+      </li>
+    </ul>
+    <div class="row">
+      <h3>Innova Smart Health <i>/</i> Data &amp; DevOps Engineer</h3>
+      <span>Jul 2021 - Apr 2022</span>
+    </div>
+    <ul>
+      <li>
+        Built an analytics backend with Cube.js and dashboards with Angular for
+        a healthcare platform. Automated Kubernetes deployments with GitLab CI.
+      </li>
+    </ul>
+    <div class="row">
+      <span>Innova Smart Health <i>/</i> BI Developer Intern</span
+      ><span>Jan 2021 - Jun 2021</span>
+    </div>
+
+    <h2>Certifications</h2>
+    <p>
+      <b>AWS Certified Solutions Architect - Associate</b> · AWS Certified Cloud
+      Practitioner
+    </p>
+    <p><b>CNCF Kubestronaut</b> · CKA, CKAD, CKS, KCNA and KCSA</p>
+
+    <h2>Technical skills</h2>
+    <p>
+      <b>Infrastructure</b> · AWS (EKS, Aurora, S3), Terraform, Kubernetes,
+      Karpenter, Docker
+    </p>
+    <p>
+      <b>Delivery and observability</b> · Flux, GitHub Actions, GitLab CI,
+      Prometheus, Grafana, Loki
+    </p>
+    <p><b>Data and scripting</b> · PostgreSQL, SQL, shell scripting</p>
+
+    <h2>Selected talk</h2>
+    <p>
+      <b>BlaBlaConf</b> ·
+      <a href="https://www.youtube.com/watch?v=FQGVka9AnF4"
+        >Can your backend really handle 100k concurrent users?</a
+      >
+    </p>
+
+    <h2>Education</h2>
+    <div class="row">
+      <span>Master’s in Data Science, Cadi Ayyad University</span
+      ><span>2019 - 2021</span>
+    </div>
+    <div class="row">
+      <span>Bachelor’s in Software Engineering, EST</span
+      ><span>2017 - 2018</span>
+    </div>
+
+    <h2>Languages</h2>
+    <p>Arabic (native), English (fluent), French (fluent)</p>
+  </body>
+</html>
