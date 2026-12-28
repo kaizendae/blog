@@ -22,13 +22,13 @@ export const selectedWork = [
     title: 'Prepared for outages across zones and regions',
     companies: [thmanyah],
     description:
-      'I built reliable infrastructure for Thmanyah by spreading load across availability zones, and work on disaster recovery with cross-region backups and recovery checks.',
+      'I built resilient multi-AZ infrastructure for Thmanyah and automated cross-region disaster recovery backups and recovery checks.',
   },
   {
     title: '60% lower cloud bills without losing headroom',
     companies: [elham, thmanyah],
     description:
-      'I cut cloud spend by 60% at Elham by matching capacity to real traffic. At Thmanyah, I optimized the podcast platform to save $40k a year.',
+      'I cut cloud spend by 60% at Elham by matching capacity to real traffic. At Thmanyah, I migrated the podcast platform from ECS on EC2 to EKS and rightsized workloads to save $40k a year.',
   },
   {
     title: 'Guardrails that help teams ship safely',
@@ -64,7 +64,7 @@ export const skills = [
   {
     label: 'Certifications',
     value:
-      'CNCF Kubestronaut (CKA, CKAD, CKS, KCNA, KCSA), AWS Solutions Architect Associate, AWS Cloud Practitioner',
+      'CNCF Kubestronaut (CKA, CKAD, CKS, KCNA, KCSA), AWS Solutions Architect Associate',
   },
   {
     label: 'Infrastructure',
@@ -80,7 +80,7 @@ export const skills = [
   },
   {
     label: 'Languages',
-    value: 'Arabic (native), English and French (fluent)',
+    value: 'Arabic, English, and French (fluent)',
   },
 ];
 

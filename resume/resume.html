@@ -3,11 +3,25 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Abdelati El Asri - Senior Platform &amp; Reliability Engineer</title>
+    <title>Abdelati El Asri – Senior Platform &amp; Reliability Engineer</title>
     <style>
+      @font-face {
+        font-family: 'Literata Variable';
+        font-style: normal;
+        font-weight: 200 900;
+        src: url('../public/static/fonts/paperback/literata-latin-opsz-normal.woff2')
+          format('woff2-variations');
+      }
+      @font-face {
+        font-family: 'DM Sans';
+        font-style: normal;
+        font-weight: 400 700;
+        src: url('../public/static/fonts/paperback/dm-sans-latin-variable.woff2')
+          format('woff2');
+      }
       @page {
         size: A4;
-        margin: 13mm 15.5mm 11mm;
+        margin: 12.5mm 15.5mm 11mm;
       }
       * {
         margin: 0;
@@ -15,186 +29,291 @@
         box-sizing: border-box;
       }
       body {
-        font: 9.9pt/1.4 Arial, sans-serif;
-        color: #1a1a1a;
+        font: 9.6pt/1.42 'DM Sans', Arial, sans-serif;
+        color: #1a1816;
+      }
+      header {
+        margin-bottom: 8pt;
       }
       h1 {
-        font: 400 27pt/1.1 Georgia, serif;
+        font: 500 25.5pt/1.08 'Literata Variable', Georgia, serif;
+        letter-spacing: -0.025em;
       }
       .role {
-        font-size: 13.5pt;
-        font-weight: 700;
-        line-height: 1.35;
+        margin-top: 2pt;
+        font-size: 12pt;
+        font-weight: 600;
+        color: #4a453f;
+        line-height: 1.3;
+      }
+      .contact {
+        margin-top: 3.5pt;
+        font-size: 9.1pt;
+        color: #5c564f;
       }
       a {
-        color: inherit;
-        text-underline-offset: 1.5pt;
+        color: #1a1816;
+        text-decoration: underline;
+        text-decoration-color: #bdb6aa;
+        text-underline-offset: 2pt;
+        text-decoration-thickness: 0.75pt;
+      }
+      .summary {
+        margin-top: 6.5pt;
+        font-size: 9.4pt;
+        line-height: 1.44;
+        color: #2f2c28;
       }
       h2 {
         display: flex;
         align-items: center;
-        gap: 10pt;
-        margin: 9.5pt 0 5pt;
-        font-size: 9pt;
-        letter-spacing: 0.3pt;
+        gap: 9pt;
+        margin: 10pt 0 5pt;
+        font-size: 8.4pt;
+        font-weight: 700;
+        letter-spacing: 0.7pt;
         text-transform: uppercase;
-        color: #555;
+        color: #5c564f;
         break-after: avoid;
       }
       h2::after {
         content: '';
         flex: 1;
-        border-top: 0.75pt solid #ccc;
+        border-top: 0.75pt solid #d8d2c7;
+      }
+      .entry {
+        margin-bottom: 6.5pt;
+      }
+      .entry:last-of-type {
+        margin-bottom: 2pt;
       }
       .row {
         display: flex;
         justify-content: space-between;
+        align-items: baseline;
+        gap: 12pt;
       }
-      .row > :last-child {
-        color: #555;
+      .date {
+        flex-shrink: 0;
+        font-size: 9pt;
+        color: #5c564f;
+        font-variant-numeric: tabular-nums;
       }
       h3 {
-        font-size: 11pt;
-        line-height: 1.4;
+        font-size: 10.5pt;
+        font-weight: 700;
+        line-height: 1.35;
       }
-      h3 i,
-      .row i {
-        margin: 0 6pt;
-        font-style: normal;
+      h3 .sep {
+        margin: 0 5pt;
         font-weight: 400;
+        color: #8a837a;
+      }
+      h3 .title {
+        font-weight: 600;
+      }
+      .subrole {
+        margin-top: 3.5pt;
+      }
+      .subrole-title {
+        font-size: 9.8pt;
+        font-weight: 600;
+        color: #2f2c28;
       }
       ul {
-        margin: 1pt 0 6pt;
+        margin: 2pt 0 3pt;
         padding-left: 13pt;
       }
       li {
-        margin-bottom: 1.5pt;
+        margin-bottom: 2pt;
+      }
+      .compact p {
+        margin-bottom: 2pt;
+      }
+      .compact p:last-child {
+        margin-bottom: 0;
+      }
+      .label {
+        font-weight: 600;
+        color: #1a1816;
+      }
+      .edu-row {
+        margin-bottom: 2pt;
+      }
+      .edu-row:last-child {
+        margin-bottom: 0;
       }
     </style>
   </head>
   <body>
-    <h1>Abdelati El Asri</h1>
-    <p class="role">Senior Platform &amp; Reliability Engineer</p>
-    <p>
-      Rabat, Morocco ·
-      <a href="mailto:abdelattie@gmail.com">abdelattie@gmail.com</a> ·
-      <a href="https://www.kaizendae.com">kaizendae.com</a>
-    </p>
-    <p>
-      <a href="https://www.linkedin.com/in/elasri-abdelati/"
-        >linkedin.com/in/elasri-abdelati</a
-      >
-      · <a href="https://github.com/kaizendae">github.com/kaizendae</a>
-    </p>
+    <header>
+      <h1>Abdelati El Asri</h1>
+      <p class="role">Senior Platform &amp; Reliability Engineer</p>
+      <p class="contact">
+        Rabat, Morocco ·
+        <a href="mailto:abdelattie@gmail.com">abdelattie@gmail.com</a> ·
+        <a href="https://www.kaizendae.com">kaizendae.com</a> ·
+        <a href="https://www.linkedin.com/in/elasri-abdelati/"
+          >linkedin.com/in/elasri-abdelati</a
+        >
+        · <a href="https://github.com/kaizendae">github.com/kaizendae</a>
+      </p>
+      <p class="summary">
+        Senior Platform &amp; Reliability Engineer (5+ years) and CNCF
+        Kubestronaut building resilient, cost-efficient AWS and Kubernetes
+        platforms. Track record of scaling multi-tenant systems to 200,000
+        concurrent users, cutting cloud spend by 60%, and establishing multi-AZ
+        resilience and org-wide delivery guardrails.
+      </p>
+    </header>
 
     <h2>Experience</h2>
-    <div class="row">
-      <h3>Thmanyah <i>/</i> Senior Platform &amp; Reliability Engineer</h3>
-      <span>Oct 2025 - Present</span>
+
+    <div class="entry">
+      <div class="row">
+        <h3>
+          Thmanyah<span class="sep">/</span><span class="title"
+            >Senior Platform &amp; Reliability Engineer</span
+          >
+        </h3>
+        <span class="date">Oct 2025 – Present</span>
+      </div>
+      <ul>
+        <li>
+          Migrated EKS workloads to Karpenter-provisioned nodes and distributed
+          workloads and cluster DNS across three availability zones, reducing
+          node provisioning time to 32 seconds and improving zonal fault
+          tolerance.
+        </li>
+        <li>
+          Architected and managed AWS infrastructure in Terraform, tuning core
+          services and cluster capacity to handle 4x traffic peaks without
+          degradation.
+        </li>
+        <li>
+          Automated cross-region disaster recovery backups and verification
+          checks for databases and critical workloads.
+        </li>
+        <li>
+          Cut podcast platform cloud costs by $40k per year by migrating
+          workloads from ECS on EC2 to EKS and rightsizing compute.
+        </li>
+        <li>
+          Established org-wide deployment standards with product teams, rolling
+          out pre-merge validation checks across service repositories and AI
+          agent workflows to enforce standards and catch issues before release.
+        </li>
+      </ul>
     </div>
-    <ul>
-      <li>
-        Moved Kubernetes workloads to nodes provisioned by Karpenter and spread
-        load and cluster DNS across three availability zones. New nodes are
-        ready in about 32 seconds.
-      </li>
-      <li>
-        Tuned core services and cluster capacity to handle 4x traffic peaks.
-        Manage AWS infrastructure for media services with Terraform.
-      </li>
-      <li>
-        Work on disaster recovery: automated cross-region backups and recovery
-        checks for databases and critical workloads, and enabled S3 versioning
-        so teams can recover earlier versions of objects.
-      </li>
-      <li>Optimized the podcast platform to save $40k a year.</li>
-      <li>
-        Set deployment standards with product teams and added pre-merge checks
-        across 14+ repositories to catch broken configs early.
-      </li>
-      <li>
-        Build AI agent skills and workflows that help teams adopt the standards
-        and spot problems early.
-      </li>
-    </ul>
-    <div class="row">
-      <h3>Elham <i>/</i> DevOps Lead</h3>
-      <span>Apr 2024 - Sep 2025</span>
+
+    <div class="entry">
+      <div class="row">
+        <h3>Elham</h3>
+        <span class="date">Apr 2022 – Sep 2025</span>
+      </div>
+
+      <div class="row subrole">
+        <span class="subrole-title">DevOps Lead</span>
+        <span class="date">Apr 2024 – Sep 2025</span>
+      </div>
+      <ul>
+        <li>
+          Led platform infrastructure for a 500+ tenant learning platform,
+          partnering with backend engineering to remove bottlenecks and scale
+          capacity to 200,000 concurrent users.
+        </li>
+        <li>
+          Cut cloud spend by 60% by aligning compute capacity to real traffic
+          without sacrificing peak headroom.
+        </li>
+        <li>
+          Standardized multi-cluster Kubernetes delivery using Flux and GitOps
+          workflows.
+        </li>
+      </ul>
+
+      <div class="row subrole">
+        <span class="subrole-title">DevOps &amp; Site Reliability Engineer</span>
+        <span class="date">Apr 2022 – Apr 2024</span>
+      </div>
+      <ul>
+        <li>
+          Automated Kubernetes CI/CD release pipelines with GitHub Actions to
+          standardize production deployments.
+        </li>
+        <li>
+          Built cluster observability with Prometheus metrics, Grafana
+          dashboards, and Loki logging to monitor service health and accelerate
+          incident diagnosis.
+        </li>
+      </ul>
     </div>
-    <ul>
-      <li>
-        Led infrastructure for a learning platform with 500+ tenants. Helped the
-        backend team remove bottlenecks so the platform could handle 200,000
-        concurrent users.
-      </li>
-      <li>Cut cloud spend by 60% by matching compute capacity to demand.</li>
-      <li>
-        Standardized Kubernetes deployments across clusters with Flux and
-        GitOps.
-      </li>
-    </ul>
-    <div class="row">
-      <h3>Elham <i>/</i> DevOps &amp; Site Reliability Engineer</h3>
-      <span>Apr 2022 - Apr 2024</span>
-    </div>
-    <ul>
-      <li>
-        Automated Kubernetes releases with GitHub Actions. Set up Prometheus
-        metrics, Grafana dashboards and Loki logs to diagnose service issues.
-      </li>
-    </ul>
-    <div class="row">
-      <h3>Innova Smart Health <i>/</i> Data &amp; DevOps Engineer</h3>
-      <span>Jul 2021 - Apr 2022</span>
-    </div>
-    <ul>
-      <li>
-        Built an analytics backend with Cube.js and dashboards with Angular for
-        a healthcare platform. Automated Kubernetes deployments with GitLab CI.
-      </li>
-    </ul>
-    <div class="row">
-      <span>Innova Smart Health <i>/</i> BI Developer Intern</span
-      ><span>Jan 2021 - Jun 2021</span>
+
+    <div class="entry">
+      <div class="row">
+        <h3>
+          Innova Smart Health<span class="sep">/</span><span class="title"
+            >Data &amp; DevOps Engineer</span
+          >
+        </h3>
+        <span class="date">Jul 2021 – Apr 2022</span>
+      </div>
+      <ul>
+        <li>
+          Automated Kubernetes deployments with GitLab CI and built analytics
+          infrastructure for a healthcare platform.
+        </li>
+      </ul>
     </div>
 
     <h2>Certifications</h2>
-    <p>
-      <b>AWS Certified Solutions Architect - Associate</b> · AWS Certified Cloud
-      Practitioner
-    </p>
-    <p><b>CNCF Kubestronaut</b> · CKA, CKAD, CKS, KCNA and KCSA</p>
+    <div class="compact">
+      <p>
+        <span class="label">CNCF Kubestronaut</span> · CKA, CKAD, CKS, KCNA, and
+        KCSA
+      </p>
+      <p>
+        <span class="label">AWS Certified Solutions Architect – Associate</span>
+      </p>
+    </div>
 
     <h2>Technical skills</h2>
-    <p>
-      <b>Infrastructure</b> · AWS (EKS, Aurora, S3), Terraform, Kubernetes,
-      Karpenter, Docker
-    </p>
-    <p>
-      <b>Delivery and observability</b> · Flux, GitHub Actions, GitLab CI,
-      Prometheus, Grafana, Loki
-    </p>
-    <p><b>Data and scripting</b> · PostgreSQL, SQL, shell scripting</p>
+    <div class="compact">
+      <p>
+        <span class="label">Infrastructure</span> · AWS (EKS, Aurora, S3),
+        Kubernetes, Karpenter, Terraform, Docker
+      </p>
+      <p>
+        <span class="label">Delivery &amp; observability</span> · Flux, GitOps,
+        GitHub Actions, GitLab CI, Prometheus, Grafana, Loki
+      </p>
+      <p><span class="label">Data &amp; scripting</span> · PostgreSQL, SQL, Bash</p>
+    </div>
 
     <h2>Selected talk</h2>
-    <p>
-      <b>BlaBlaConf</b> ·
-      <a href="https://www.youtube.com/watch?v=FQGVka9AnF4"
-        >Can your backend really handle 100k concurrent users?</a
-      >
-    </p>
+    <div class="compact">
+      <p>
+        <span class="label">BlaBlaConf</span> ·
+        <a href="https://www.youtube.com/watch?v=FQGVka9AnF4"
+          >Can your backend really handle 100k concurrent users?</a
+        >
+      </p>
+    </div>
 
     <h2>Education</h2>
-    <div class="row">
-      <span>Master’s in Data Science, Cadi Ayyad University</span
-      ><span>2019 - 2021</span>
+    <div class="row edu-row">
+      <span>Master’s in Data Science, Cadi Ayyad University</span>
+      <span class="date">2021</span>
     </div>
-    <div class="row">
-      <span>Bachelor’s in Software Engineering, EST</span
-      ><span>2017 - 2018</span>
+    <div class="row edu-row">
+      <span
+        >Bachelor’s in Software Engineering, École Supérieure de Technologie
+        (EST)</span
+      >
+      <span class="date">2018</span>
     </div>
 
     <h2>Languages</h2>
-    <p>Arabic (native), English (fluent), French (fluent)</p>
+    <p>Arabic, English, and French (fluent)</p>
   </body>
 </html>
